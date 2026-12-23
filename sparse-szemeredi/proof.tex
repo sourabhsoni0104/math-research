@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[letterpaper,hmargin=0.83in,vmargin=0.72in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={An induced sparse Szemeredi theorem}}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\girth}{girth}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\raggedbottom
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries An induced sparse Szemer\'edi theorem\par}
+  \vspace{5pt}
+  {\large A proof of James Davies's conjecture\par}
+  \vspace{3pt}
+  {\small 28 November 2026}
+\end{center}
+
+For a finite set of integers \(A\), write \(H_k(A)\) for the \(k\)-uniform
+hypergraph on \(A\) whose edges are all \(k\)-term arithmetic progressions
+with positive common difference. The independence number \(\alpha(H_k(A))\)
+is the largest size of a subset of \(A\) that contains no such progression.
+We use Berge girth, which is half the girth of the bipartite incidence graph.
+Acyclic hypergraphs have infinite girth.
+
+\begin{theorem}
+For all integers \(k,g\ge 3\) and all real \(\varepsilon>0\), there are
+arbitrarily large finite sets \(A\) of positive integers such that
+\[
+\girth(H_k(A))\ge g,\qquad
+\alpha(H_k(A))\le \varepsilon |A|.
+\]
+\end{theorem}
+
+This proves Conjecture~1 in Problem~26 of the 2026 Barbados Graph Theory
+Workshop's open-problem list. The proof uses the sparse random Szemer\'edi
+theorem to control independent sets. The point is that at the theorem's
+sampling scale, deleting a vanishing fraction of the sampled integers
+suffices to eliminate all short cycles. \cite{barbados,schacht,conlongowers}
+
+\section*{Counting the configurations to delete}
+
+The counts below also appear in the high-girth argument of Alvarado et al. for the canonical van der Waerden property. \cite[Section~4]{alvarado}
+
+Fix \(k\) and \(g\). Let \(R=[n]_p\), where each integer in \([n]=\{1,\dots,n\}\)
+is included independently with probability \(p\).
+Any two distinct integers \(x<y\) belong to at most \(D=\binom{k}{2}\)
+common \(k\)-term progressions. Indeed, specifying their positions
+\(0\le i<j<k\) fixes the difference \((y-x)/(j-i)\) and hence the first term.
+
+Let \(Z_2\) count pairs of distinct progressions in \(H_k(R)\) sharing at
+least two points. In \([n]\) there are at most \(\binom{n}{2}D^2\) such pairs,
+since we can specify two common points and two progressions through them.
+Each pair has at least \(k+1\) distinct points in its union. Thus
+\[
+\mathbb E Z_2 \le \binom{n}{2}D^2 p^{k+1}.
+\]
+
+For \(3\le \ell<g\), call a Berge cycle of length \(\ell\) \emph{loose} if its
+only intersections between distinct edges are the \(\ell\) specified cycle
+vertices, one for each cyclically consecutive pair of edges. Its union
+then has \(k\ell-\ell\) points. Let \(Z_\ell\) count ordered presentations
+of such cycles in \(H_k(R)\). A presentation is specified by its ordered
+distinct intersection points \(x_1,\ldots,x_\ell\) and a progression through
+\(x_{i-1},x_i\) for each \(i\), with indices read cyclically. Therefore
+\[
+\mathbb E Z_\ell \le n^\ell D^\ell p^{(k-1)\ell}.
+\]
+
+\section*{Choosing the random sample}
+
+Set \(\delta=\min(\varepsilon/2,1/2)\) and choose
+\(p=Cn^{-1/(k-1)}\) for sufficiently large \(n\), with \(C\) a fixed constant
+large enough for the sparse random Szemer\'edi theorem. With probability
+tending to one, every subset of \(R\) of size at least \(\delta|R|\)
+contains a \(k\)-term progression. Also \(|R|\ge np/2\) with probability
+tending to one, since \(\operatorname{Var}(|R|)\le np\) and \(np\to\infty\).
+\cite[Theorem~2.2]{schacht} \cite[Theorem~1.12]{conlongowers}
+
+\newpage
+Write \(Z=Z_2+\sum_{3\le\ell<g}Z_\ell\), with the sum empty for \(g=3\).
+The counts give \(\mathbb E Z=o(np)\). For pairs, dividing the bound by \(np\)
+gives \(O(np^k)=O(n^{-1/(k-1)})\). For each loose cycle length, the bound is
+the constant \(D^\ell C^{(k-1)\ell}\). Hence \(Z\le np/4\) with probability
+tending to one by Markov's inequality. Fix an outcome where all three
+events hold.
+
+\section*{Deleting vertices}
+
+Choose one point in the union of each counted configuration in \(H_k(R)\)
+and delete the chosen points to obtain \(A\). Then
+\[
+|A|\ge |R|-Z\ge |R|/2\ge np/4.
+\]
+Every progression in \(A\) was already a progression in \(R\). Thus
+\(H_k(A)\) has no pair of edges sharing two points and no loose Berge cycle
+of length less than \(g\).
+
+To check that this suffices, suppose the incidence graph of \(H_k(A)\) has
+a shortest cycle of length \(2\ell<2g\). The absence of intersections of
+size two or more gives \(\ell\ge3\). Any extra incidence between two nodes
+on the cycle would be a chord, contradicting shortestness. If two of the
+cycle's hyperedge nodes shared a point outside the cycle, the two-edge path
+through that point plus the shorter arc of the cycle between those nodes
+would give a cycle of length at most \(2+\ell<2\ell\). Consequently the
+cycle is loose, also a contradiction.
+
+Finally, an independent set \(B\) of \(H_k(A)\) is a subset of \(R\) containing
+no \(k\)-term progression. The density property of \(R\) implies
+\[
+|B|<\delta |R|\le 2\delta |A|\le \varepsilon |A|.
+\]
+The bound \(|A|\ge np/4\to\infty\) gives arbitrarily large witnesses.
+\hfill\(\square\)
+
+\section*{Prior results and scope}
+
+Pr\"omel and Voigt obtained large girth and large chromatic number for
+hypergraphs containing all progressions on their vertex sets. Alvarado et al.
+proved a canonical coloring theorem with the same girth requirement.
+Problem~26 asks for small independence ratio with the full edge set,
+extending the result for selected progressions attributed there to R\"odl.
+A public literature search through 28 November 2026 found no earlier
+resolution of this exact density statement. \cite{promelvoigt,rodl,alvarado,barbados}
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\setlength{\parsep}{0pt}
+\small
+\bibitem{barbados}
+J. Codsi (collector), \emph{Open Problems for the 2026 Barbados Graph Theory
+Workshop}, Problem~26, p.~11.
+\href{https://web.math.princeton.edu/~pds/barbados26/problems.pdf}{Workshop problem list}.
+
+\bibitem{promelvoigt}
+H.~J. Pr\"omel and B. Voigt, \emph{A sparse Graham--Rothschild theorem},
+Trans. Amer. Math. Soc. \textbf{309} (1988), 113--137.
+\href{https://doi.org/10.1090/S0002-9947-1988-0957064-5}{Publisher}.
+
+\bibitem{rodl}
+V. R\"odl, \emph{On Ramsey families of sets}, Graphs Combin.
+\textbf{6} (1990), 187--195.
+\href{https://doi.org/10.1007/BF01787730}{Publisher}.
+
+\bibitem{schacht}
+M. Schacht, \emph{Extremal results for random discrete structures},
+Ann. of Math. \textbf{184} (2016), 333--365.
+\href{https://annals.math.princeton.edu/2016/184-2/p01}{Publisher}.
+
+\bibitem{conlongowers}
+D. Conlon and W.~T. Gowers, \emph{Combinatorial theorems in sparse random sets},
+Ann. of Math. \textbf{184} (2016), 367--454.
+\href{https://annals.math.princeton.edu/2016/184-2/p02}{Publisher}.
+\bibitem{alvarado}
+J.~D. Alvarado, Y. Kohayakawa, P. Morris, G.~O. Mota, and M. Ortega,
+\emph{A sparse canonical van der Waerden theorem}, Corollary~1.3 and
+Section~4. \href{https://arxiv.org/abs/2510.03084}{arXiv:2510.03084}.
+
+\end{thebibliography}
+\end{document}

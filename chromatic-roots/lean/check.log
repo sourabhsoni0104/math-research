@@ -1,0 +1,26 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking Networks
+'Chromatic.Network.series_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chromatic.Network.path_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chromatic.Network.palette_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Phase
+'Chromatic.negative_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chromatic.nonreal_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Dominance
+'Chromatic.dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chromatic.break_ties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chromatic.directional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RealGrowth
+'Chromatic.real_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Multiplicities
+'Chromatic.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cone
+'Chromatic.cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Assembly
+'Chromatic.palette_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Consequences
+'Chromatic.translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chromatic.multiplication' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chromatic.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Main
+'Chromatic.construct' depends on axioms: [propext, Classical.choice, Quot.sound]

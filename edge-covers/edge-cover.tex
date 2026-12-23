@@ -1,0 +1,197 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.13in,top=0.96in,bottom=0.96in,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,tikz,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{142E46}
+\definecolor{teal}{HTML}{00665E}
+\hypersetup{hypertexnames=false,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={Three conjectures on edge covers}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal} GRAPH THEORY \enspace / \enspace RESEARCH DRAFT}
+\fancyhead[R]{\small\sffamily\color{ink}15 DECEMBER 2026}
+\fancyfoot[L]{\small\color{ink}Three conjectures on edge covers}
+\fancyfoot[R]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\heading}[1]{{\fontsize{18}{22}\selectfont\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\lab}[1]{\textbf{\color{teal}#1.}}
+\newtheorem{countlemma}{Lemma}
+\newcommand{\done}{\qed}
+\newcommand{\topic}[1]{\refstepcounter{section}\pdfbookmark[1]{#1}{part\thesection}\heading{\thesection\quad #1}}
+\newcommand{\AO}{Akbari and Oboudi}
+\newcommand{\CO}{Csikv\'ari and Oboudi}
+\newcommand{\result}[1]{\textup{(\ref{res:#1})}}
+\linespread{1.12}\raggedbottom
+\begin{document}
+\pdfbookmark[0]{Three conjectures on edge covers}{paper}
+\heading{Three conjectures on edge covers}
+{\large\color{teal}Two cycles with a common vertex and the number of minimum covers\par}
+
+An \emph{edge cover} of a finite simple graph $G$ is a set of edges meeting every vertex. Write $e_k(G)$ for the number of such sets of size $k$ and
+\[
+ E(G,x)=\sum_{k\ge 0}e_k(G)x^k.
+\]
+If $G$ has no isolated vertices, its polynomial is monic of degree $m=|E(G)|$. Its lowest exponent is the minimum cover size $\rho(G)$. We study ordinary edge covers, with no connectivity condition on the chosen edges.
+
+\lab{Results} We give a counterexample family for \CO{}~\cite[Conjecture~5.2]{co} and proofs of both conjectures of \AO{}~\cite{ao}.
+\renewcommand{\theenumi}{\Alph{enumi}}
+\renewcommand{\labelenumi}{\textup{(\theenumi)}}
+\begin{enumerate}
+\item\label{res:A} Identify one vertex of a cycle of length $a$ with one of a disjoint cycle of length $b$, for any $a,b\ge 3$. The resulting graph $B_{a,b}$ has only real edge-cover roots. Its polynomial depends just on $a+b$.
+\item\label{res:B} No graph of minimum degree two has root set $\{0,-2\}$ \cite[Conjecture~2]{ao}.
+\item\label{res:C} For all $p,q\ge2$, if $E(G,x)=E(K_{p,q},x)$, then $G\cong K_{p,q}$ \cite[Conjecture~1]{ao}. The key case is $p=2$ with $q$ unbounded.
+\end{enumerate}
+
+\lab{A short disproof of Conjecture~5.2} The conjecture says that under minimum degree two, real-rootedness forces every component to be a cycle. Consider $B_{3,3}$, two triangles meeting only at $v$.
+
+\begin{center}
+\begin{tikzpicture}
+\foreach \x in {-2.1,2.1}{
+  \draw[ink,thick] (0,0)--(\x,.94)--(\x,-.94)--cycle;
+  \fill[ink] (\x,.94) circle (3pt) (\x,-.94) circle (3pt);
+}
+\fill[teal] (0,0) circle (4pt) node[above=5pt] {$v$};
+\end{tikzpicture}
+\end{center}
+In one triangle the selections covering its two vertices other than $v$ have weight $x+3x^2+x^3$. One can take the opposite edge alone, any two edges, or all three. Only the first choice misses $v$. Thus
+\[
+ E(B_{3,3},x)=(x+3x^2+x^3)^2-x^2=x^3(x+1)(x+2)(x+3).
+\]
+The graph is connected, its minimum degree is two and $v$ has degree four. This contradicts the conjecture.\done
+
+\newpage
+\topic{Why the lengths enter only through their sum}
+
+\lab{Proof of \result{A}} Let $I_j(t)$ count subsets of $j$ positions with no two consecutive positions chosen, weighted by $t$ per chosen position. Use $I_{-1}=I_0=1$ so that
+\[
+ I_j=I_{j-1}+tI_{j-2}\qquad(j\ge1).
+\]
+For $r,s\ge1$, concatenate two strings. The forbidden pairs of strings select both positions at the join and hence must avoid their immediate neighbors. This gives
+\begin{equation}\label{eq:join}
+ I_r I_s=I_{r+s}+t^2 I_{r-2}I_{s-2}.
+\end{equation}
+When one string has length one, the convention $I_{-1}=1$ counts its empty remainder.
+
+Set $m=a+b$ and count \emph{omitted} edges by
+$R(t)=t^m E(B_{a,b},1/t)$. Cut each cycle at the shared vertex, giving two ordered lists of edges. Every other vertex is covered precisely when neither list has consecutive omissions. To miss the shared vertex as well, the first and last edge of each list must be omitted. On a list of length $a$ this has weight $t^2 I_{a-4}$, including $a=3$, when the middle edge must be present. Consequently
+\begin{align*}
+ R(t)&=I_a I_b-t^4 I_{a-4}I_{b-4}\\
+     &=I_m+t^2 I_{m-4}\\
+     &=(1+2t)I_{m-2}.
+\end{align*}
+The second equality uses~\eqref{eq:join} twice. For the last one expand $I_m$ down to $I_{m-2}+tI_{m-3}+tI_{m-2}$ and combine the remaining terms.
+
+\lab{Location of the zeros} One can view $I_{m-2}$ as the matching generating polynomial of a path on $m-1$ vertices. For a direct argument, let $D_j(y)$ be the characteristic polynomial of the adjacency matrix of the $j$-vertex path. Tridiagonal expansion gives $D_0=1$, $D_1=y$ and $D_j=yD_{j-1}-D_{j-2}$ for $j\ge2$. Therefore
+\[
+ D_j(y)=y^j I_{j-1}(-1/y^2)\qquad (y\ne 0).
+\]
+For any zero $t$ of $I_{m-2}$, we have $t\ne0$ and can choose $y$ with $y^2=-1/t$. Then $D_{m-1}(y)=0$, so $y$ is real by symmetry of the matrix. Thus $t<0$. The extra factor has zero $-1/2$. Taking reciprocals accounts for every nonzero root of $E$, proving \result{A}.\done
+
+\lab{Further consequence} For fixed $m$, all unordered splits $m=a+b$ with $a,b\ge3$ give distinct isomorphism types with the same polynomial. Deleting the unique vertex of degree four recovers the two lengths from the remaining path orders.
+
+\newpage
+\topic{A bound on the number of minimum covers}
+
+Write $n_i$ for the number of vertices of degree $i$. The following statement will give both \result{B} and the difficult case of \result{C}.
+
+\begin{countlemma}[Minimum edge covers]\label{lem:count} Suppose $G$ is connected, $\delta(G)\ge2$ and
+\[
+ m=2q,\qquad \rho(G)=q,\qquad n_2=q.
+\]
+Then $e_q(G)\le2^q-2$, with the sole possible exception $q=3$, $e_q(G)=7$. Equality at $2^q-2$ holds precisely for $K_{2,q}$ under these hypotheses.
+\end{countlemma}
+
+\begin{proof} Let $n=|V(G)|$ and $\nu$ be the maximum matching size. We have $\rho=n-\nu$. Indeed, extend a maximum matching by one edge per unmatched vertex. Conversely, a minimum cover is a disjoint union of stars on all vertices, since any edge with both endpoints of selected degree at least two can be removed. One edge per star gives a matching of size $n-\rho$.
+
+For $S\subseteq V(G)$, let $o(G-S)$ count the components of odd order. The Tutte--Berge formula~\cite{tb} gives
+\[
+ 2\rho=n+\max_S\big(o(G-S)-|S|\big).
+\]
+Choose a maximizing $S$ of largest cardinality. All components of $G-S$ are odd, since adding a vertex of an even component to $S$ creates at least one odd component and cannot decrease the objective. Also, every nonsingleton component has internal minimum degree at least two. Otherwise add the neighbor of a leaf to $S$. The leaf becomes a singleton and the remaining odd number of vertices from that component gives at least one more odd component, again contradicting maximality.
+
+\lab{Nonempty $S$} For a component $C$ of $G-S$, put $h=|V(C)|$, and let $b$ count the edges from $C$ to $S$. Connectivity gives $b\ge1$. The number $w_C$ of edges internal to $C$ or joining it to $S$ satisfies
+\[
+ 2w_C=2h+b+\sum_{v\in C}(d_G(v)-2),\qquad w_C\ge h+1.
+\]
+But $\sum_C(h+1)=n-|S|+o(G-S)=2\rho=m$. Thus $S$ is independent and every $w_C=h+1$.
+
+A singleton consequently has two distinct neighbors in $S$. A nonsingleton has at least $h$ internal edges by the internal degree bound. It must have exactly $h$ and just one edge to $S$. Hence it is an odd cycle of length $2\ell-1$ with $\ell\ge2$, attached by one edge.
+
+\newpage
+\topic{Counting the choices lost at the boundary}
+
+\lab{Continuation of the lemma} Each component contributes $(h+1)/2$ to $q$. A singleton contributes one vertex of degree two. An attached odd cycle contributes $2\ell-2$ such vertices, at least its contribution $\ell$ to $q$. Since $n_2=q$, every attached cycle is a triangle and no vertex of $S$ has degree two.
+
+A cover needs at least $(h+1)/2$ edges meeting each component, since an edge covers at most two of its vertices. The edge sets for different components are disjoint. Thus every cover of size $q$ uses exactly these local minima. Ignoring coverage of $S$ for a moment, a singleton gives two choices. A triangle gives four choices, either two internal edges in three ways or its attaching edge and the opposite edge. The product is $2^q$.
+
+If there is a triangle attached at $s\in S$, at least three choices in the product miss $s$. Choose two internal edges of that triangle, use internal edges in all other triangles, and at each singleton choose an edge avoiding $s$. Thus $e_q\le2^q-3$.
+
+If there are only singletons, $|S|\ge2$. For each $s\in S$ precisely $2^{q-d_G(s)}$ choices miss $s$. If some $s$ has degree at most $q-2$, at least four choices fail. Otherwise each pair of vertices of $S$ has a common singleton neighbor since $2(q-1)>q$ (here $d_G(s)\ge3$ forces $q\ge3$). Consequently the sets of choices missing individual vertices are disjoint. At least $|S|$ choices fail. Exactly two fail only when $|S|=2$, giving $K_{2,q}$. Conversely, in $K_{2,q}$ with $q\ge3$, precisely the two constant choices fail.
+
+\lab{Empty $S$} Now $n$ is odd and $2q=n+1$. The total degree excess above two is $2m-2n=2$. There are $n-q=q-1$ vertices of degree above two, so $q\le3$. Simplicity rules out $q\le2$ since $n=2q-1$ and $m=2q$. Hence the degrees are $3,3,2,2,2$.
+
+Let $t$ count edges between degree-two vertices. The degree sums on the two degree classes are both six, so $t$ also counts edges between the two degree-three vertices. In particular $t\le1$. Of the $\binom63$ ways to omit three edges, each degree-two vertex is missed in four and each degree-three vertex in one. A pair can be missed only for adjacent degree-two vertices, in one way each. Missing three vertices would require an isolated triangle, impossible by connectivity. Hence
+\[
+ e_3=20-3\cdot4-2+t=6+t.
+\]
+For $t=0$ all edges cross the classes, giving $K_{2,3}$. This proves the lemma.
+\end{proof}
+
+\newpage
+\topic{Two applications of the bound}
+
+For a graph without isolated vertices and with $m$ edges, $e_{m-1}=m$ exactly when every degree is at least two. In this case
+\begin{equation}\label{eq:pairs}
+ n_2=\binom m2-e_{m-2}.
+\end{equation}
+Indeed, deleting two edges fails precisely when they form the full star of a degree-two vertex, and distinct vertices cannot have the same two incident edges in a simple graph.
+
+\lab{Proof of \result{B}} Suppose the only zeros are $0,-2$. Edge-cover polynomials multiply across components. Take any component $H$. It has minimum degree at least two and $E(H,x)=x^a(x+2)^b$, since this factor is monic and all its zeros are among $0,-2$. Put $m=|E(H)|$. The coefficient just below the leading term gives $2b=m$, so $a=b=q$, say. Formula~\eqref{eq:pairs} gives
+\[
+ n_2=\binom{2q}2-4\binom q2=q.
+\]
+Thus $H$ satisfies Lemma~\ref{lem:count}, yet $e_q(H)=2^q$. Even the exception has $7<8$.\done
+
+\lab{Proof of \result{C} for $p=2$} By symmetry assume $p\le q$. For each of the $q$ vertices on the larger side of $K_{2,q}$ choose a nonempty subset of its two edges. Subtract the two selections that miss one of the opposite vertices. Thus
+\[
+ E(K_{2,q},x)=(2x+x^2)^q-2x^q=x^q\big((x+2)^q-2\big).
+\]
+The parenthesized factor is irreducible over $\mathbb Q$ by translating $y^q-2$ and applying Eisenstein at $2$. Any graph with the same polynomial has minimum degree at least two by the leading coefficients. Each component therefore contributes a polynomial with at least two terms, since one may delete any one edge. There is only one irreducible factor other than $x$, of multiplicity one. Hence the graph is connected.
+
+For $q\ge3$, the displayed formula gives $m=2q$, $\rho=q$, $e_q=2^q-2$ and $n_2=q$ by~\eqref{eq:pairs}, since the correction at degree $q$ does not affect degree $2q-2$. Lemma~\ref{lem:count} gives $G\cong K_{2,q}$. For $q=2$ a connected simple graph with four edges and minimum degree at least two has exactly four vertices and is a cycle.\done
+
+\lab{What remains} Theorem~12 of~\cite{ao} proves \result{C} for $2\le p\le q\le2p$. For $q>2p$ and $p\ge3$, its proof identifies an independent set of $q$ vertices of degree $p$. We recall that calculation on the next page and show how the polynomial forces complete adjacency.
+
+\newpage
+\topic{Recovering the larger degrees}
+
+\lab{Proof of \result{C} for $3\le p<q/2$} Suppose $E(G,x)=E(K_{p,q},x)$, so $m=pq$. Use the polynomial
+\[
+ F_G(z)=z^m E(G,z^{-1}-1)=\sum_{U\subseteq V(G)}(-1)^{|U|}z^{d(U)},
+\]
+where $d(U)$ counts edges with at least one end in $U$. This is inclusion--exclusion on uncovered vertices, since avoiding all edges meeting $U$ leaves $m-d(U)$ edges free.
+
+\lab{The independent set \cite[proof of Theorem~12]{ao}} The smallest number of deletions that can uncover a vertex is the minimum degree, so $\delta(G)=p$. Two vertices meet at least $2p-1$ edges. Comparing coefficients through degree $2p-2$ in $F$ gives $n_p=q$ and no degrees strictly between $p$ and $2p-1$. Write $A$ for the degree-$p$ vertices and $t$ for the number of edges inside $A$.
+
+A pair involving a higher degree meets at least $3p-2>2p$ edges. Any triple meets at least $3p-3$ edges. For $p=3$, a set of at least three vertices meeting at most six edges must have every triple a triangle of degree-three vertices. Such a set is a triangle or a four-clique. Let $u,v$ count these triangles and four-cliques, respectively, taking both counts zero for $p>3$. Comparing degree $2p$ terms gives
+\[
+ \binom q2=\binom q2-t-n_{2p}-u+v.
+\]
+Every counted four-clique is a component and contains four triangles, so $u\ge4v$. Thus $t=0$. The $pq$ edges incident to $A$ exhaust the graph, making $B=V(G)\setminus A$ independent too.
+
+\lab{Finishing the recovery} The contribution to $F_G$ from $U\subseteq A$ is $(1-z^p)^q$. In the difference $F_G-(1-z^p)^q$ the lowest exponent is exactly the least degree in $B$. Indeed, for any $b\in U\cap B$, adding a second vertex to $\{b\}$ increases the incident edge count by at least $p-1$. Thus at the least degree only singletons contribute, all with negative sign. For $K_{p,q}$ this exponent is $q$. Every vertex of $B$ meets all of $A$. Counting edges gives $|B|=p$.\done
+
+\small
+\lab{Priority note} These arguments have not been independently refereed. A \href{https://www.ams.org/journals/abs/2025-46-01/1203.pdf\#page=99}{2025 abstract by F. Alayont and C. Selek} (JMM 1203-05-44337) announces families with real-rooted edge-cover polynomials. It does not specify the families, so overlap with A is possible.
+
+\begingroup
+\renewcommand{\refname}{\normalsize\color{teal}References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{co} P.~Csikv\'ari and M.~R.~Oboudi,
+\href{https://doi.org/10.1016/j.ejc.2011.06.009}{On the roots of edge cover polynomials of graphs},
+\emph{European J. Combin.} \textbf{32} (2011), 1407--1416.
+\bibitem{ao} S.~Akbari and M.~R.~Oboudi,
+\href{https://doi.org/10.1016/j.ejc.2012.05.005}{On the edge cover polynomial of a graph},
+\emph{European J. Combin.} \textbf{34} (2013), 297--321.
+\bibitem{tb} \href{https://homepages.cwi.nl/~lex/files/tutteb.pdf}{The Tutte--Berge formula}, proof hosted by CWI, p.~1.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,8 @@
+Lab.main_theorem : Lab.Conjecture
+Lab.literal_theorem (n : ℕ) :
+  Lab.countAvoid n true true = Lab.count2413 n ∧
+    Lab.count2413 n = Lab.countAvoid n false true ∧ Lab.countAvoid n false true = Lab.countAvoid n false false
+Lab.baxter_shattuck (n : ℕ) : Lab.countAvoid n false true = Lab.countAvoid n true true
+'Lab.main_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lab.literal_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lab.baxter_shattuck' depends on axioms: [propext, Classical.choice, Quot.sound]

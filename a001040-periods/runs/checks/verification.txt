@@ -1,0 +1,8 @@
+def Lab.Conjecture : Prop :=
+∀ (N : ℕ),
+  0 < N →
+    (IsLeast {t | 0 < t ∧ Function.Periodic (fun k => Lab.a k % N) t} N ∨
+        IsLeast {t | 0 < t ∧ Function.Periodic (fun k => Lab.a k % N) t} (2 * N)) ∧
+      (Odd N → IsLeast {t | 0 < t ∧ Function.Periodic (fun k => Lab.a (2 * k) % N) t} N)
+'Lab.even_period_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lab.main_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]

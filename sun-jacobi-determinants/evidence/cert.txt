@@ -1,0 +1,2 @@
+c, h(0), h(911), sum(h) 1822 4567 2403 4982259
+Complement determinant 4973

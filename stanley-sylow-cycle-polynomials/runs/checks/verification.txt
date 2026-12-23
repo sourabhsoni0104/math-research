@@ -1,0 +1,8 @@
+def Lab.Conjecture : Prop :=
+∀ (p : ℕ), Nat.Prime p → p ≠ 2 → p ≠ 5 → ∀ (k : ℕ), Irreducible (map (algebraMap ℤ ℚ) (Lab.layer p k))
+Lab.five (k : ℕ) :
+  have u := 5 ^ ((5 ^ k - 1) / 4);
+  Lab.sophie k u * Lab.sophie k (-u) = Lab.layer 5 k ∧
+    Irreducible (map (algebraMap ℤ ℚ) (Lab.sophie k u)) ∧ Irreducible (map (algebraMap ℤ ℚ) (Lab.sophie k (-u)))
+'stanley' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lab.five' depends on axioms: [propext, Classical.choice, Quot.sound]

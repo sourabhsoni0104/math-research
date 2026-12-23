@@ -1,0 +1,224 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdftitle={Prescribed chromatic factors from two cliques}]{hyperref}
+\pagestyle{empty}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+
+\begin{document}
+\begin{center}
+  {\LARGE Prescribed chromatic factors from two cliques\par}
+  \medskip
+  {\large A proposed proof of Gilmore's Conjectures 6.3 and 7.1\par}
+\end{center}
+
+\begin{abstract}
+We propose a construction that realizes an arbitrary monic integer
+polynomial, up to integer translation, as the factor remaining after
+removing the chromatic polynomial of a clique. The graph consists of
+two cliques, one of order equal to the degree of the prescribed polynomial. The construction uses an integral basis of
+matching polynomials and a quadratic deformation that makes all required
+neighborhood counts positive. It preserves the splitting field and allows
+repeated roots.
+\end{abstract}
+
+\section{Introduction}
+Write $\fall{x}{k}=x(x-1)\cdots(x-k+1)$, with $\fall{x}{0}=1$. Following Gilmore~\cite{gilmore}, a $(d,k)$-\emph{biclique} is a graph whose vertices split into cliques of sizes $d$ and $k$, with arbitrary edges between them. We use this convention throughout.
+
+\begin{theorem}\label{thm:main}
+Let $f\in\Z[x]$ be monic of degree $d\ge1$. There exist positive integers $N,k$ and a $(d,k)$-biclique $G$ whose chromatic polynomial satisfies
+\begin{equation}\label{eq:graph}
+ P_G(q)=\fall{q}{k}\, f(q-N).
+\end{equation}
+One may choose $G$ so that every nonempty subset of the $d$-clique occurs as the neighborhood in that clique of some vertex of the $k$-clique. For fixed $d$, one can take $k,N=O_d(H^2)$, where $H$ is the largest absolute coefficient of $f$.
+\end{theorem}
+
+Equation~\eqref{eq:graph} gives Conjecture~6.3 of Gilmore~\cite{gilmore} with a specified size of the first clique. The constant polynomial $1$ divides every chromatic polynomial.
+
+\begin{corollary}[Gilmore's Conjecture 7.1]
+If $F$ is the splitting field over $\Q$ of a polynomial of degree $d\ge 1$, then $F$ is the splitting field of the chromatic polynomial of a $(d,k)$-biclique for some $k$.
+\end{corollary}
+\begin{proof}
+Let a polynomial of degree $d$ over $\Q$ have splitting field $F$. Divide by its leading coefficient to obtain $g$. Choose a positive common denominator $m$ for its coefficients. Then $f(x)=m^d g(x/m)$ is monic integral with the same splitting field. Applying \eqref{eq:graph} adds only rational roots and translates the others by an integer. Thus the full chromatic polynomial has precisely the prescribed splitting field.
+\end{proof}
+
+Taking $f$ to be the minimal polynomial of an algebraic integer gives the translation conjecture of Cameron and Morgan~\cite[Conjecture~4]{cameron}. Joining additional universal vertices increases $N$ by any desired nonnegative integer. The proof is independent of any proposed classification of chromatic roots.
+
+\paragraph{Outline of the proof.} After an integral change of polynomial basis, the problem becomes a weighted sum over set partitions. First allow signed integer data and solve exactly. We then construct a quadratic deformation of these data which leaves the entire polynomial fixed. Its leading coefficients force every required neighborhood count to become positive. The intermediate coefficients can be corrected one degree at a time using only blocks through one distinguished vertex.
+
+\paragraph{Related work.} Bohn~\cite{bohn} treated low degrees. Delbourgo and Morgan~\cite{delbourgo} developed a search conditional on existence. A recent preprint~\cite{eriksson} reports an affine-scaled realization with a path and a clique. In \eqref{eq:graph} both parts are cliques and the argument of $f$ has slope one. This draft awaits independent review.
+
+\section{Encoding the graph}
+Let $D=[d]=\{1,\dots,d\}$ index the first clique. In the second clique use $n_T$ vertices whose neighbors in $D$ are exactly $T$, for every nonempty $T\subseteq D$. Set $k=\sum_T n_T$. With $x=q-N$, put
+\begin{equation}\label{eq:counts}
+ h_B=N-\sum_{T\,:\,T\cap B\ne\varnothing}n_T
+ \qquad(B\subseteq D).
+\end{equation}
+Thus $h_\varnothing=N$. All the parameters can be recovered by integer linear operations. Indeed,
+\[
+ h_{D\setminus U}=N-k+\sum_{\varnothing\ne T\subseteq U} n_T,\qquad
+ n_T=\sum_{U\subseteq T}(-1)^{|T|-|U|}h_{D\setminus U}
+ \quad(T\ne\varnothing).
+\]
+The inversion follows by cancellation over the subsets between a fixed set and $T$. In particular arbitrary integral $h_B$ give signed integral counts, and positivity can be checked after inversion.
+
+\paragraph{The count.} For a nonempty block $B$ write $\mu_B=(-1)^{|B|-1}(|B|-1)!$. Once the second clique is colored, a common color for the vertices of $B$ has $x+h_B$ choices if the distinctness condition inside $D$ is temporarily ignored. With $\PP(D)$ the set of partitions of $D$, the desired extension count is
+\begin{equation}\label{eq:extension}
+ \sum_{\pi\in\PP(D)}\prod_{B\in\pi}\mu_B(x+h_B).
+\end{equation}
+Indeed, for a fixed assignment, sum the weights of partitions refining its equal-color classes. On a class of size $r$ the sum is the sum of signs of all permutations of $r$ objects, by decomposing a permutation into cycles. This is zero for $r>1$ and one for $r=1$. The count for large integers $q$ gives a polynomial identity.
+
+\paragraph{Removing the falling factorials.} Define the $\Z$-linear isomorphism $L$ by $L(X^j)=\fall{x}{j}$. Its matrix is triangular with diagonal one. Put $p(X)=L^{-1}f(x)$ and introduce
+\begin{equation}\label{eq:partition}
+ R_h(X)=\sum_{\pi\in\PP(D)}\prod_{B\in\pi}
+ \left(\mathbf{1}_{\{|B|=1\}}X+\mu_B h_B\right).
+\end{equation}
+Then \eqref{eq:extension} is exactly $L(R_h)$. To see this, expand \eqref{eq:extension} by selecting disjoint blocks that contribute $\mu_Bh_B$. On the $r$ remaining vertices the sum of products of $\mu_B x$ is $\fall{x}{r}$ by the same distinctness count. In \eqref{eq:partition} the remaining vertices instead contribute $X^r$.
+
+It therefore suffices to arrange $R_h=p$ with integral $h_B$ and strictly positive inverted counts. The case $d=1$ is immediate. For $f=x+c$, take $N>\max(c,0)$ and $k=N-c$, with all cross edges present. Assume $d\ge2$ henceforth.
+
+\section{A signed integral solution for every polynomial}
+We first solve $R_c=p$ with unrestricted integer parameters $c_B$. All nonsingleton blocks used in this step are pairs. A pair has weight $-c_B$, so \eqref{eq:partition} reduces to a sum over matchings, with unmatched vertices contributing $X+c_{\{i\}}$.
+
+Designate vertex 1 as the center. On the other $m=d-1$ vertices place an auxiliary path, indexed from $0$ through $m-1$. Give its edges weight $1$ and the first vertex singleton weight $X+1$. The remaining path vertices have weight $X$. All pairs joining the center to the path have freely chosen weights $y_j$. Give the center weight $X+a$. All unspecified nonsingleton weights are zero.
+
+Define $Q_{-1}=0,\ Q_0=1,\ Q_{r+1}=XQ_r+Q_{r-1}$ for $r\ge0$. A path of $r$ ordinary vertices gives $Q_r$ by considering the first vertex, and one with the first weight increased by one gives $Q_r+Q_{r-1}$. Splitting according to the use of the center yields
+\[
+ R_c=(X+a)(Q_m+Q_{m-1})+\sum_{j=0}^{m-1} y_jD_j,\qquad
+ D_j=(Q_j+Q_{j-1})Q_{m-1-j}.
+\]
+
+\begin{lemma}\label{lem:integral}
+The polynomials $D_0,\ldots,D_{m-1}$ form a $\Z$-basis of $\Z[X]_{\le m-1}$.
+\end{lemma}
+\begin{proof}
+
+For $0\le j\le (m-2)/2$, reflection of the deleted vertex gives
+\[
+ D_j-D_{m-1-j}
+ = Q_{j-1}Q_{m-1-j}-Q_j Q_{m-2-j}
+ =(-1)^{j+1}Q_{m-2-2j}.
+\]
+Indeed the general identity
+$Q_aQ_b-Q_{a-1}Q_{b+1}=(-1)^a Q_{b-a}$ for $0\le a\le b$
+follows by replacing the left side with the negative of the same expression at $(a-1,b-1)$ and stopping at $a=0$.
+
+Each $Q_r$ is monic of degree $r$ with powers of the same parity as $r$. Thus the reflected differences generate all polynomials of the parity of $m-2$ up to degree $m-2$. Subtracting $Q_{j-1}Q_{m-1-j}$ from $D_j$ now gives $A_j=Q_jQ_{m-1-j}$ in the span. We have $A_0=Q_{m-1}$ and
+\[
+ A_j-A_{j-1}=(-1)^j Q_{m-1-2j}
+ \qquad(1\le j\le (m-1)/2).
+\]
+These generate the other parity. For $m=1$ only $D_0=1$ is needed. Thus the $m$ polynomials span a free abelian group of rank $m$ and form a basis.
+\end{proof}
+
+Choose $a=[X^{d-1}]p-1$. The residual has degree at most $m-1$, so the lemma supplies integral $y_j$. This fixes $c$. Only parameters on blocks containing vertex 1 depend on $p$, and they depend affinely on its coefficients.
+
+\newpage
+\section{Choosing a positive leading term}
+Seek a deformation
+\[
+ h_\varnothing(t)=2t^2,\quad
+ h_{\{i\}}(t)=c_{\{i\}}-r_i t,\quad
+ h_B(t)=c_B+b_Bt+a_Bt^2\quad (|B|\ge2)
+\]
+with rational coefficients. Write $a_B=[t^2]h_B$. Start with
+\[
+ a_B=2^{2-|B|}-2\quad(B\subseteq D).
+\]
+These are exactly the data of \eqref{eq:counts} with $N=2$ and with every nonempty type of mass $2^{2-d}$. In particular all inverted leading counts are strictly positive. We may perturb these data slightly while preserving positivity.
+
+The homogeneous part of total degree $d$ of $R_{h(t)}(X)$ comes only from singletons and pairs. At $t=1$ it is
+\[
+ M_D(X)=\sum_{\text{matchings }J\text{ on }D}
+ \prod_{\{i,j\}\in J}w_{ij}
+ \prod_{i\text{ unmatched}}(X-r_i),\qquad w_{ij}=-a_{\{i,j\}}.
+\]
+Use the same notation $M_U$ for the induced data on $U\subseteq D$, including $M_\varnothing=1$.
+
+\paragraph{An exact real model.} At uniform weights $w_{ij}=1$ we have
+\[
+ M_U(X)=\exp(\partial_X^2/2)\prod_{i\in U}(X-r_i).
+\]
+The exponential is a finite sum on each polynomial. Its term of order $j$ counts every choice of $2j$ differentiated factors with multiplicity $(2j)!/(2^j j!)$, the number of their pairings. Choose $r_1,\ldots,r_d$ to be the roots of $\HH_d=\exp(-\partial_X^2/2)X^d$. Then $M_D=X^d$.
+
+These roots are real and distinct, and sum to zero. Indeed the expansion gives $\HH_0=1$, $\HH_1=X$ and $\HH_{n+1}=X\HH_n-n\HH_{n-1}$. At consecutive zeros of $\HH_n$, the next polynomial has alternating signs by interlacing. Monicity gives one further zero on each exterior interval, starting with $\HH_2=X^2-1$. This proves strict interlacing by induction. Parity gives the sum condition.
+
+\begin{lemma}\label{lem:deletion}
+Suppose the $r_i$ are distinct and $w_{ij}=1$ whenever $1\notin\{i,j\}$. For $1\le s\le d-1$, the $d-s$ polynomials
+\begin{equation}\label{eq:basis}
+ M_{D\setminus([s]\cup\{j\})}(X),\qquad j=s+1,\ldots,d
+\end{equation}
+form a basis of the space of polynomials of degree at most $d-s-1$ over the field of the parameters.
+\end{lemma}
+\begin{proof}
+The deleted set always contains vertex 1, so the remaining pair weights are all one. Before the exponential is applied, evaluation at $r_{s+1},\ldots,r_d$ gives an invertible diagonal matrix. The inverse of the exponential on polynomials is $\exp(-\partial_X^2/2)$, so applying the exponential preserves linear independence.
+\end{proof}
+
+\newpage
+\section{Rational parameters and exact correction}
+Approximate the $r_i$ by rational numbers of sum zero, retaining the notation $r_i$. Keep all pair weights off vertex 1 equal to one. The dependence of $M_D$ on $w_{1j}$ is affine linear, since no matching uses two edges incident to vertex 1. Its columns are \eqref{eq:basis} for $s=1$. The coefficients of $X^d$ and $X^{d-1}$ already agree with $X^d$. Consequently there is a unique rational choice of these weights making $M_D=X^d$. By continuity of the inverse matrix they approach one as the approximation improves. Choose the approximation close enough that all inverted leading counts stay positive and all bases \eqref{eq:basis} remain invertible. Keep $a_B$ unchanged for $|B|\ge3$.
+
+\paragraph{Correcting all lower degrees.} Initially set all $b_B=0$ for $|B|\ge2$. We now keep $R_{h(0)}=p$ fixed while removing every term involving $t$. No monomial in \eqref{eq:partition} has total degree above $d$, since each block of size $k$ contributes degree at most $k$. The top homogeneous part is already $X^d$.
+
+Proceed in order $s=1,\ldots,d-1$. At step $s$ consider the homogeneous component of degree $d-s$ of
+\[
+ R_{h(t)}(X)-p(X).
+\]
+Its pure $X^{d-s}$ coefficient is zero by the signed solution. On setting $t=1$, it is therefore an ordinary polynomial of degree at most $d-s-1$ in $X$. Vary the as yet unused $b_B$ for
+\[
+ B=[s]\cup\{j\},\qquad j=s+1,\ldots,d.
+\]
+A change by $\delta$ contributes exactly $\mu_B\delta t$ times the partition polynomial on $D\setminus B$. This follows by collecting the partitions containing $B$. It has total degree at most $1+d-|B|=d-s$, so no previous step is disturbed. At degree $d-s$, after setting $t=1$, the change is
+\[
+ \mu_B\delta\, M_{D\setminus B}(X).
+\]
+The blocks overlap, so there are no cross terms between the choices. By \eqref{eq:basis} the component can be canceled over $\Q$. Evaluation at $t=1$ is injective on a fixed homogeneous degree, so this removes the entire component. The constant component was correct from the start. Hence
+\begin{equation}\label{eq:identity}
+ R_{h(t)}(X)=p(X)\quad\text{identically in }\Q[X,t].
+\end{equation}
+
+\paragraph{Returning to a graph.} Take $t$ a sufficiently large positive integer divisible by all rational denominators. The constants $c_B$ are integers. Each inverted count has integer value and a strictly positive quadratic leading coefficient. Thus every $n_T$ is positive for large such $t$. With $N=2t^2$ and $k=\sum_T n_T$, equations \eqref{eq:extension}, \eqref{eq:partition} and \eqref{eq:identity} give \eqref{eq:graph}.
+
+\newpage
+\section{Size bound and examples}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}] Fix $d$ and use the same leading data for every input polynomial of this degree. All dependence of the signed solution on the input lies on blocks through vertex 1. The correction step also varies only those blocks. A partition contains exactly one such block, so no product of two input-dependent entries can appear. Consequently the dependence of each residual on the input stays affine linear by induction, since the matrices \eqref{eq:basis} are fixed rational matrices. The change of basis $L^{-1}$ is fixed as well.
+
+After inversion every count has form $A_Tt^2+B_Tt+C_T$, with $A_T>0$ fixed and $|B_T|+|C_T|\le C_d H$ for a constant depending only on $d$. All denominators divide a fixed integer depending only on the degree. Taking an appropriate multiple of that integer with $t=O_d(H)$ proves the claimed bound for both $k$ and $N$. The constants can be very large.
+\end{proof}
+
+\paragraph{A small example.} For $f(x)=x^2+1$ take $N=8$ and neighborhood counts $n_{\{1\}}=2,\ n_{\{2\}}=5,\ n_{\{1,2\}}=4$. After coloring the 11-clique, the two other vertices have $q-6$ and $q-9$ available colors and $q-11$ common choices. The extension count is
+\[
+ (q-6)(q-9)-(q-11)=(q-8)^2+1.
+\]
+
+\paragraph{Independent checks.} A certificate lists $f,N$ and the $2^d-1$ neighborhood counts. Let $m_i$ count size-$i$ matchings in the bipartite graph of \emph{missing} cross edges. Exactly $i$ colors used on the second clique can be reused on the first by choosing such a matching. Thus the extension polynomial equals $\sum_{i=0}^d m_i\fall{q-k}{d-i}$. The separate checker compares it with $f(q-N)$ at $d+1$ distinct arguments using integers only. The examples include $(x^2+1)^3$ and $x^8+1$. They illustrate the construction. The proof above uses no numerical hypothesis.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{gilmore}
+H. J. Gilmore, \href{https://researchcommons.waikato.ac.nz/server/api/core/bitstreams/5a6a7391-af74-4458-bc86-9abba4557b58/content}{\emph{Algebraic Properties of Chromatic Polynomials and Their Roots}}, MSc thesis, University of Waikato (2015), Conjectures 6.3 and 7.1, Proposition 6.8.
+
+\bibitem{cameron}
+P. J. Cameron and K. Morgan, \href{https://doi.org/10.37236/6578}{\emph{Algebraic properties of chromatic roots}}, Electron. J. Combin. 24 (2017), P1.21.
+
+\bibitem{bohn}
+A. Bohn, \href{https://doi.org/10.46298/dmtcs.3061}{\emph{Chromatic roots as algebraic integers}}, DMTCS Proceedings (2012).
+
+\bibitem{delbourgo}
+D. Delbourgo and K. Morgan, \href{https://doi.org/10.1016/j.dam.2018.10.033}{\emph{An algorithm which outputs a graph with a specified chromatic factor}}, Discrete Applied Mathematics 257 (2019), 128--150.
+
+\bibitem{eriksson}
+L. Eriksson, \href{https://airr.science/papers/ARR-2026-63A0BQ2WPB8Y7B0N/versions/v1/}{\emph{Complete Universal Chromatic Realization of Arbitrary Integer Polynomials via Path-Clique Graphs and Gauss-Routh-Wall Continuants}}, preprint, 1 December 2026.
+\end{thebibliography}
+\end{document}

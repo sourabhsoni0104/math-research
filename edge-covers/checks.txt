@@ -1,0 +1,6 @@
+Butterfly, ascending coefficients: (0, 0, 0, 6, 11, 6, 1)
+PASS: two cycles with 3 <= a <= b and a+b <= 18: 49
+PASS: all labelled graphs of minimum degree >= 2 through order 6: 12332
+  complete bipartite polynomial matches: 38
+  graphs satisfying the counting lemma hypotheses: 85
+  equality at 2^q-2: 25   exceptional counts of seven: 60

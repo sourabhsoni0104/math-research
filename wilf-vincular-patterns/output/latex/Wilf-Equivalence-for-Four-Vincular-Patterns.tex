@@ -1,0 +1,299 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{143258}
+\definecolor{teal}{HTML}{006860}
+\hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,
+pdftitle={Wilf-equivalence for four vincular patterns},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} Wilf-equivalence for four vincular patterns}
+\fancyhead[R]{}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\newcommand{\pat}[1]{\text{\textup{#1}}}
+\newcommand{\heading}[1]{\section*{\color{ink}#1}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\one}{\mathbf{1}}
+\newtheorem*{claim}{Theorem}
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small\bfseries ENUMERATIVE COMBINATORICS \hfill 15 DECEMBER 2026}\par
+\vspace{5pt}
+{\color{ink}\LARGE\bfseries Wilf-equivalence for four vincular patterns}\par
+{\small Research note with a Lean 4 proof}\par
+\vspace{3pt}\hrule
+\medskip
+\textbf{Abstract.} We prove that the patterns $\pat{14-2-3}$ and $\pat{2-14-3}$ have equally
+many avoiders of every length. This proves Conjecture 22(2) of Baxter and
+Shattuck~\cite{BS} and gives the four-way equivalence in Beaton and Britt's
+Conjecture 6.1(1)~\cite{BB}. Inserting a maximum yields two different rules on
+stacks of integers. Decomposing a history at its last visit to the bottom gives
+two systems of operator equations. We show that their counting series coincide.
+
+\heading{1\quad The four patterns}
+Let $A_n(p)$ count permutations of length $n$ that avoid $p$. In an occurrence,
+the selected letters have the indicated relative ranks. Consecutive digits
+must be adjacent in the permutation, while a dash permits any gap, including
+an empty one. For example, $\pat{14-2-3}$ requires positions $i,i+1,j,k$ with
+$i+1<j<k$ and values $w_i<w_j<w_k<w_{i+1}$.
+\begin{claim}
+For every $n\geq 0$,
+\[
+ A_n(\pat{2-14-3})=A_n(\pat{2-41-3})=A_n(\pat{14-2-3})=A_n(\pat{3-2-14}).
+\]
+\end{claim}
+The first equality was known~\cite{K,B}, as was the last~\cite{BS}.
+The issue is to connect the pairs. We give a common proof of all three
+equalities. Their common sequence is the semi-Baxter sequence~\cite{B}.
+
+Write $y$ and $d$ for the adjacent low and high letters. In each row below
+the witnesses $u,v$ satisfy $y<v<u<d$. In rule A they occur in that order
+to the left of the pair. In rule B, $u$ is on the left and $v$ on the right.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Rule & Selected letters & Pattern tested & Original pattern and operation\\
+\midrule
+A & $u\ \ v\ \ yd$ & 3-2-14 & 3-2-14, identity\\
+A & $u\ \ v\ \ dy$ & 3-2-41 & 14-2-3, reversal\\
+B & $u\ \ yd\ \ v$ & 3-14-2 & 2-41-3, complement\\
+B & $u\ \ dy\ \ v$ & 3-41-2 & 2-14-3, reversal\\
+\bottomrule
+\end{tabular}
+\end{center}
+Reversing positions or complementing values preserves adjacency and is an
+involution. Thus we can count avoiders of the tested patterns. The order $yd$
+or $dy$ will affect only where the new maximum is inserted.
+
+\newpage
+\heading{2\quad Legal insertions and stacks}
+Call $y$ \emph{live} if there are no witnesses $y<v<u$ in the required
+positions relative to $y$ alone. A \emph{record} is larger than every letter
+to its left. Every record is live, since both rules require an earlier $u>y$.
+Read the live letters from left to right, writing 1 for each record and 0
+otherwise.
+
+\textbf{Insertion sites.} Deleting the maximum of an avoider gives an avoider.
+Indeed, a newly formed occurrence would have to use the new adjacency.
+Replacing its high letter by the deleted maximum in the original permutation
+gives a forbidden occurrence there. Conversely, any occurrence created by
+insertion must use the new maximum as $d$. For $yd$ the legal positions are
+just after a live letter, or at the beginning. For $dy$ they are just before
+a live letter, or at the end. In either case each cut $F\mid R$ in the bit
+word is realized exactly once. Each avoider has a unique insertion history.
+
+\textbf{Updating the word.} Write $\ell(R),t(R)$ for the numbers of leading
+and trailing zeros, and $k$ for the number of ones in $R$. The child is
+\[
+ F\,1\,0^{g(R)},\qquad
+ g_{\rm A}(R)=\ell(R)+k,\qquad
+ g_{\rm B}(R)=t(R)+[k>0].                                      \tag{1}
+\]
+Old witnesses persist. The new maximum can only be a new witness $u$, so
+the prefix is unchanged. The maximum is a record, and all surviving letters
+to its right become nonrecords. We examine the old live letters on that side.
+
+\emph{Rule A.} A letter $y$ dies exactly when a larger letter lies between
+the insertion and $y$. Old records survive. A nonrecord after the first
+suffix record dies, since the most recent record exceeds it. Before the
+first suffix record, any intervening $v>y$ would itself have an earlier
+larger $u$, contradicting the old liveness of $y$.
+
+\emph{Rule B.} A letter $y$ dies exactly when some later $v$ exceeds it.
+Every letter preceding a later record therefore dies. Conversely, suppose
+there is no later record but some later $v>y$. The running maximum up to $v$
+must have occurred strictly before $y$, giving old witnesses. This leaves the
+last suffix record and the trailing zeros, or all zeros if $k=0$.
+
+\textbf{Stack form.} Encode $0^{a_0}1\,0^{a_1}\cdots 1\,0^{a_h}$ by the stack
+$(a_0,\ldots,a_h)$, bottom first. Start at $(0)$. A cut pops $0\le k\le h$
+entries, then takes $0\le b\le a_{h-k}$ from the exposed entry, leaving
+$a_{h-k}-b$. Push the following value, using the old top $a_h$,
+\[
+ \begin{array}{c|cc}
+           & k=0 & k>0\\ \hline
+ {\rm A}   & b & b+k\\
+ {\rm B}   & b & a_h+1
+ \end{array}                                                     \tag{2}
+\]
+Indeed the suffix starts with $b$ zeros and contains $k$ ones. Count every
+choice with multiplicity. For instance, $10\mid101$ gives $10100$ in A
+and $1010$ in B. We must compare the totals over complete histories.
+
+\newpage
+\heading{3\quad Decomposition at the last bottom visit}
+Allow an arbitrary initial reserve $(i)$ for $i\ge0$. Write $r=a_0$ for the
+final reserve, $h$ for the final height and $a_h$ for the final top. A
+\emph{bottom visit} is a step with $k$ equal to the entire current height,
+including a step from height zero. Define the \emph{output} of a stack as
+the value it would push on spending the entire reserve at a bottom visit.
+By (2) this is
+\[
+ j_{\rm A}=r+h,\qquad
+ j_{\rm B}=\begin{cases}r&h=0,\\ a_h+1&h>0.\end{cases}
+\]
+This hypothetical step contributes no weight. For each rule form three
+matrices of ordinary generating functions, weighting each actual step by $z$.
+Row $i$ always starts from $(i)$. Column $j$ has the following meanings.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Series & Terminal condition & Column $j$\\
+\midrule
+$K$ & unrestricted & output\\
+$P$ & $r=0$ & height\\
+$Q$ & $r=0$ and $h>0$ & top\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every coefficient has finite rows because each stack has finitely many
+children. Thus the matrices act on $V=\Z^{\N}$ and we can work in
+$\operatorname{End}_{\Z}(V)[[z]]$, with $z$ central. For the constant
+sequence $\one$ of ones the required series is $(K\one)_0$.
+
+Use the constant operators $(Uf)_i=f_{i+1}$, $(Sf)_0=0$,
+$(Sf)_{i+1}=f_i$, and $(Lf)_i=\sum_{j=0}^i f_j$. Then
+$US=1$, $L(1-S)=(1-S)L=1$, and $E=1-SU$ projects onto coordinate zero.
+
+\textbf{Removing unused reserve.} A history ending with reserve $r$ is
+equivalent to one from $(i-r)$ ending with reserve zero. Subtract $r$ from
+the bottom throughout. Each old choice is still feasible because the
+reserve never increases, and (2) leaves every push unchanged. Addition
+inverts this operation. In A, subtracting one unit when $r>0$ reduces the
+output by one. In B, every nonempty history has positive final height and
+its output ignores the reserve. Hence
+\[
+  K_{\rm A}=P_{\rm A}+S K_{\rm A} U,\qquad
+  K_{\rm B}=1+L Q_{\rm B} U.                                      \tag{3}
+\]
+
+\textbf{The final visit.} For histories ending with reserve zero, we have
+\[
+      P=E+zKLP U,\qquad Q=zK+zKLQ.                                \tag{4}
+\]
+The empty history contributes $E$ to $P$. Otherwise the first step visits
+the bottom, so a last visit exists. It spends the entire remaining reserve
+and pushes the output $j$ of the preceding history, counted by $K$. The
+suffix acts freely on the stack $(j)$ above the fixed bottom. Summing over
+its unused reserve gives $L$ by the previous paragraph. In $P$ the final
+height increases by one, giving $U$. In $Q$ the empty suffix leaves top
+$j$, giving $zK$, and a nonempty suffix leaves its own top. Concatenation
+inverts the decomposition, since the suffix never touches the fixed bottom.
+
+\newpage
+\heading{4\quad Equality of the two output series}
+Use $K=K_{\rm A}$ and $P=P_{\rm A}$. We construct $Q^*$ such that
+\[
+ K=1+LQ^*U,\qquad Q^*=z(K+KLQ^*).                              \tag{5}
+\]
+This system determines both series uniquely. The second equation determines
+each coefficient of $Q^*$ from lower degrees, then the first determines
+the corresponding coefficient of $K$. By (3)--(4) this will give $K=K_{\rm B}$.
+
+Put $T=K-1$, $D=KS-SK$, $Y=TS$ and $M=1+SLK$. Equations (3)--(4)
+and $US=1$ give
+\[
+ D=PS=zKLP,\qquad P=E+DU,\qquad Y=ST+D,\qquad T=YU.
+\]
+Indeed $K=P+SKU=1+(D+ST)U$. In particular $TE=0$ and $TP=TDU$.
+
+\textbf{First identity.} We claim $DM=KD$. Since $LS=SL=L-1$,
+expanding $LDL$ gives $KL=LK+LDL$. Also $PM=P+DLK$. Thus
+\begin{align*}
+ PM-KP-DLP
+   &=DL(K-P)-TP\\
+   &=(DSLK-TD)U=(DM-KD)U.
+\end{align*}
+Using $D=zKLP$ and the expression for $KL$, we get
+\[
+ DM-KD=zKL(PM-KP-DLP)=zKL(DM-KD)U.
+\]
+The constant term of this difference vanishes and induction on degree
+kills every coefficient.
+
+\textbf{Second identity.} We claim $Y=zKM$. First $(1-S)M=1+ST$, so
+\[
+  (1-S)KM=K(1-S)M+DM=K(1+ST)+KD=K+KY.                          \tag{6}
+\]
+Moreover $LP-M=T-SLKU$ by $P=K-SKU$. For $W=Y-zKM$ we obtain
+\begin{align*}
+ W &= ST+zK(LP-M)\\
+   &=(SY+zKY-zKSLK)U=SWU.
+\end{align*}
+The last equality uses $SzKM=zKM-zK-zKY=zKSLK-zKY$ from (6).
+Now $(Wf)_0=0$ for every $f$, and $(Wf)_{i+1}=(W(Uf))_i$.
+By induction on $i$ every row vanishes.
+
+Finally take $Q^*=(1-S)Y$. Then $LQ^*=Y$, so $T=YU$ gives the first
+equation of (5). The second follows from (6),
+\[
+ Q^*=z(1-S)KM=z(K+KY)=z(K+KLQ^*).
+\]
+Consequently the two output series agree. Evaluating on $\one$ at initial
+reserve zero and taking $[z^n]$ gives the theorem by the insertion rule.
+\hfill$\square$
+
+\newpage
+\heading{5\quad Checking the statement and proof}
+The accompanying Lean 4 development uses Mathlib's lists of permutations
+of $\{0,\ldots,n-1\}$. Subtracting one from every letter preserves every
+comparison. The empty permutation contributes once. The predicate
+\texttt{Bad} records the two witness arrangements, and \texttt{Avoid}
+quantifies over all decompositions into a prefix, an adjacent pair and a
+suffix. This permits empty gaps exactly where the pattern has dashes.
+
+\textbf{Reading the parameters.} In \texttt{countAvoid n split before},
+\texttt{split} selects rule B. When \texttt{before} is true the input is
+reversed and the tested pair is $dy$. The two reversals of patterns in the
+table on page 1 are therefore built into the test. For \texttt{true false}
+the frozen definition tests $\pat{3-14-2}$. In \texttt{Complement.lean},
+\texttt{literal\_count} proves equality with a direct $\pat{2-41-3}$ test by
+the involution $x\mapsto n-1-x$ on letters. Explicitly, an occurrence
+$a\,\cdots\,xy\,\cdots\,b$ must satisfy $y<a<b<x$.
+
+\textbf{Proof map.} All modules below are in \texttt{Lab/Lab/}.
+\begin{center}
+\small
+\begin{tabular}{@{}lp{8.3cm}@{}}
+\toprule
+Modules & Mathematical content\\
+\midrule
+Statement, Complement & Pattern predicates, counts and the value involution\\
+Sites, Scan, Words & Legal gaps, update (1) and unique deletion\\
+Defs, Encode, Walk & Encoding (2) and weighted histories\\
+Decompose & Reserve removal and last bottom visit\\
+Algebra, Series & Operator identities and formal series uniqueness\\
+Main & Equations (3)--(4) and the final counting argument\\
+\bottomrule
+\end{tabular}
+\end{center}
+The formal stacks are stored top first. The series $P$ is named \texttt{A}
+in the code. The theorem \texttt{Lab.main\_theorem} proves the frozen
+statement, \texttt{Lab.literal\_theorem} includes the direct test above, and
+\texttt{Lab.baxter\_shattuck} isolates $\pat{14-2-3}\equiv\pat{2-14-3}$.
+
+\textbf{Scope and provenance.} The proof concerns avoidance counts.
+Kasraoui's Corollary 1.7(c)~\cite{K} already establishes the separate
+$\pat{13-24}\equiv\pat{24-13}$ assertion in Conjecture 6.1(2) of~\cite{BB}.
+The
+source archive contains verification instructions and a literature search log.
+
+\begingroup\small
+\renewcommand{\refname}{\color{ink}References}
+\begin{thebibliography}{BB}
+\bibitem[BS]{BS} A. M. Baxter and M. Shattuck.
+\href{https://arxiv.org/pdf/1309.7111\#page=19}{Some Wilf-equivalences for vincular patterns}.
+\emph{J. Combin.} \textbf{6} (2015), 19--45. Conjecture 22(2).
+\bibitem[BB]{BB} N. Beaton and N. Britt.
+\href{https://arxiv.org/abs/2612.16039v1}{23-1-4 avoiding permutations and the powered Catalan numbers}.
+arXiv:2612.16039v1 (2026), pp.~3--4 and 18.
+\bibitem[B]{B} M. Bouvel, V. Guerrini, A. Rechnitzer and S. Rinaldi.
+\href{https://doi.org/10.1137/17M1126734}{Semi-Baxter and Strong-Baxter: Two Relatives of the Baxter Sequence}.
+\emph{SIAM J. Discrete Math.} \textbf{32} (2018), 2795--2819.
+\bibitem[K]{K} A. Kasraoui.
+\href{https://arxiv.org/pdf/1201.4317\#page=5}{New Wilf-equivalence results for dashed patterns}.
+arXiv:1201.4317v1 (2012), Corollary 1.7(b)--(c).
+\end{thebibliography}
+\endgroup
+\end{document}

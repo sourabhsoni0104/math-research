@@ -1,0 +1,181 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{134F5D}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink,
+pdftitle={A counterexample to Sun's Conjecture 5.6(ii) on truncated Jacobi-symbol determinants},
+pdfauthor={}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsc{Truncated Jacobi-symbol determinants}}
+\fancyhead[R]{}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\jac}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A counterexample to Sun's Conjecture 5.6(ii)\\[5pt]
+on truncated Jacobi-symbol determinants\par}
+\vspace{10pt}
+\textcolor{ink}{15 December 2026}
+\end{center}
+\begin{abstract}
+The determinant $\{5,5\}_{5469}$ is coprime to $5469=3\cdot1823$.
+This disproves the vanishing conjecture for the Jacobi symbol in the
+progression $9\bmod 60$. Restoring the three deleted indices lets us
+replace a determinant of order $5466$ by a cyclic convolution and a
+minor of order three. A Lean~4 proof checks the resulting certificate.
+\end{abstract}
+
+\section{The counterexample}
+For odd $n>1$, put $Q(x,y)=x^2+5xy+5y^2$ and use the notation of
+Sun~\cite[Eq.~(5.1)]{sun},
+\[
+ D_n=\{5,5\}_n=\det\!\left[\jac{Q(j,k)}{n}\right]_{2\le j,k\le n-2},
+\]
+where the entries are Jacobi symbols and the determinant is over $\Z$.
+Conjecture~5.6(ii) of~\cite{sun} asserts that $\jac{D_n}{n}=0$ whenever
+\[
+ n\equiv 11,19\pmod{20}\qquad\text{or}\qquad
+ n\equiv9\pmod{60}\ \text{ and }\ n>69.
+\]
+Li and Yan~\cite[Theorem~1.1(f) and Remark~1.2]{li} prove the two
+classes modulo $20$. The remaining condition allows the following example.
+
+\medskip
+\noindent\textbf{Theorem.}
+\textit{For $n=5469=60\cdot91+9$, we have $\gcd(D_n,n)=1$.
+In particular $\jac{D_n}{n}\ne0$, so Conjecture~5.6(ii) is false.}
+
+\section{Restoring the missing indices}
+Work in $R=\Z/5469\Z$. Let $A$ have the same entries as the matrix
+defining $D_n$, now with rows and columns indexed by all residues.
+The omitted set is $S=(0,1,-1)$. Suppose we find $B$ with $AB=I$.
+Order the retained indices first and $S$ last. In this order,
+\[
+ A\begin{pmatrix} I&B_{12}\\0&B_{22}\end{pmatrix}
+ =\begin{pmatrix} A_{11}&0\\A_{21}&I\end{pmatrix},
+ \qquad D_n=\det(A)\det(B_{22})\quad\text{in }R.
+\]
+Indeed the last block column follows from $AB=I$, and determinants
+give the second identity. Since $\det(A)\det(B)=1$, it suffices to
+find the three-by-three block $B_{22}$ and show its determinant is a unit.
+
+\newpage
+\section{The local inverses}
+Let $p=1823$, a prime, and let $\chi_q$ be the Legendre symbol at $q$,
+including $\chi_q(0)=0$. Under the Chinese remainder bijection, the
+Jacobi symbol factors, so $A=U\otimes V$ with local entries
+$\chi_3(Q(x,y))$ and $\chi_p(Q(x,y))$, respectively. Both matrices
+take values in $R$. In residue order $0,1,2$ we obtain
+\[
+ U=\begin{pmatrix}0&-1&-1\\1&-1&1\\1&1&-1\end{pmatrix},
+ \qquad
+ U^{-1}=\frac14\begin{pmatrix}0&2&2\\-2&-1&1\\-2&1&-1\end{pmatrix}.
+\]
+Write $N=p-1=1822$, $G=\Z/N\Z$ and $c=N^{-1}=1822$ in $R$.
+The element $5$ generates $\F_p^\times$ since $N=2\cdot911$ with
+$911$ prime, $5^{911}=-1$ and $5^2\ne1$ in $\F_p$.
+List the residues as $0$ followed by $5^i$ for $i\in G$.
+
+For $a\in R^G$ write $C_a=(a_{i-j})_{i,j\in G}$ and put
+$J=\one\one\T$, where $\one$ is the column of $N$ ones. Set
+\[
+ f_i=1+\chi_p\big((5^i)^2+5\cdot5^i+5\big).
+\]
+For nonzero $y$, dividing $Q(x,y)$ by $y^2$ preserves its symbol.
+Also $\chi_p(5)=-1$. Thus the local matrix and our proposed inverse are
+\[
+ V=\begin{pmatrix}0&-\one\T\\ \one&C_f-J\end{pmatrix},
+ \qquad
+ W=\begin{pmatrix}0&c\one\T\\ -c\one&C_h\end{pmatrix}.
+\]
+The certificate in Section~\ref{cert} gives $h\in R^G$ satisfying
+\begin{equation}\label{check}
+ \sum_i f_i=N,\qquad \sum_i h_i=0,\qquad
+ \sum_{i\in G} f_i h_{k-i}=\delta_{k,0}-c \quad(k\in G).
+\end{equation}
+The sums imply $(C_f-J)\one=0$ and $\one\T C_h=0$.
+The convolution gives $C_f C_h=I-cJ$. Hence $VW=I$, since its
+diagonal blocks are $cN=1$ and $cJ+(C_f-J)C_h=I$.
+
+\subsection*{The three deleted residues}
+Take $B=U^{-1}\otimes W$. The residues $1,-1$ have exponents $0,911$
+modulo $p$, respectively. Restricting to $S$ in both coordinates gives
+\[
+ B_{22}=\frac14
+ \begin{pmatrix}
+ 0&2c&2c\\ 2c&-h_0&h_{911}\\2c&h_{911}&-h_0
+ \end{pmatrix},
+ \qquad
+ \det B_{22}=\frac{c^2}{8}(h_0+h_{911}).
+\]
+With $h_0=4567$ and $h_{911}=2403$ this is $4973$ in $R$.
+As $\gcd(4973,5469)=1$, Section~2 gives the claimed coprimality.
+The Jacobi symbol is therefore nonzero.\hfill$\square$
+
+\newpage
+\section{Reproducing the certificate}\label{cert}
+Use least nonnegative representatives. For $0\le i<N$ compute
+$t=5^i\bmod p$ and $f_i=((t^2+5t+5)^{911}+1)\bmod p$.
+Euler's criterion gives exactly the shifted values $0,1,2$.
+Let $F(X)=\sum_{i=0}^{N-1} f_i X^i$. For each $q\in\{3,p\}$, apply
+the extended Euclidean algorithm over $\F_q[X]$ to invert $F$ modulo
+$X^N-1$. Combine the two degree-$<N$ inverses coefficientwise by
+the Chinese remainder theorem to obtain $L(X)$ over $R$. Use
+\[
+ H(X)=L(X)-c^2(1+X+\cdots+X^{N-1}),\qquad h_i=[X^i]H(X).
+\]
+The correction removes the constant vector since $F(1)=N$ and $L(1)=c$.
+Multiplying the geometric sum by $F$ modulo $X^N-1$ multiplies it by
+$N$, giving precisely the term $-c$ in~\eqref{check}.
+
+\paragraph{Exact checks.}
+The script \code{certificate.py} generates $h$ and checks every equality
+in~\eqref{check} by direct summation. The integer sums of the representatives
+are $1822$ and $4\,982\,259$, respectively. The Lean file
+\code{Certificate.lean} stores $\sum_i h_i 2^{13i}$ and verifies the
+equalities independently. To see the shortcut used by Lean, form
+\[
+ P=\Big(\sum_i f_i b^i\Big)\Big(\sum_i h_i b^i\Big),\qquad b=2^{36}.
+\]
+Every ordinary convolution coefficient is at most $N^2\cdot2\cdot8191<b$,
+so there are no carries. Adding digits $k$ and $k+N$ of $P$, starting
+at position zero, gives the cyclic coefficient before reduction in $R$.
+The Lean kernel checks the bound, the digit formula and all $N$ residues.
+The theorem \code{Lab.main\_theorem} proves the negation of the full
+statement using Mathlib's integer determinant and Jacobi symbol.
+
+\paragraph{Independent check of the sign.}
+Pairing $j$ and $-j$ for $2\le j\le2734$ gives a matrix
+$\left(\begin{smallmatrix}E&F'\\F'&E\end{smallmatrix}\right)$.
+Over either odd prime field, the even and odd subspaces give blocks
+$E+F'$ and $E-F'$. Modular elimination in \code{direct.cpp} gives
+\[
+\begin{array}{r|rr|rr}
+ q&\det(E+F')&\det(E-F')& D_n\bmod q&\chi_q(D_n)\\\hline
+ 3&1&2&2&-1\\
+ 1823&1054&449&1089&1
+\end{array}
+\]
+Since $1089=33^2$, the two signs give $\jac{D_n}{n}=-1$.
+This additional computation is separate from the formal proof of nonvanishing.
+
+\begingroup\small
+\begin{thebibliography}{2}
+\bibitem{sun} Z.-W. Sun, \emph{Problems and results on determinants involving
+Legendre symbols}, \href{https://arxiv.org/pdf/2405.03626v8\#page=23}{arXiv:2405.03626v8} (2024), pp.~22--23.
+\bibitem{li} G. Li and X. Yan, \emph{On Sun's conjectures for truncated
+Jacobi-symbol determinants via supersingular elliptic curves},
+\href{https://arxiv.org/pdf/2608.08509v2\#page=2}{arXiv:2608.08509v2} (2026), p.~2.
+\end{thebibliography}
+\endgroup
+\end{document}

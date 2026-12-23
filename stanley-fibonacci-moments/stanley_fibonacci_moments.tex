@@ -1,0 +1,295 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,hmargin=1.12in,vmargin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[colorlinks,allcolors=blue!50!black,
+  pdftitle={A proof of Stanley's conjecture on generalized Fibonacci coefficient moments}]
+  {hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\rank}{rank}
+
+\title{A proof of Stanley's conjecture on\\ generalized Fibonacci coefficient moments}
+\author{}
+\date{28 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Conjecture 5.6 of Stanley's \emph{Theorems and Conjectures on
+Some Rational Generating Functions}, in its corrected arXiv version.
+For every moment order \(r\ge 2\) and every Fibonacci order \(k\ge 2\),
+we give an explicit determinant formula with the conjectured sparse
+denominator and prove the stipulated degree property at weight \(t=1\).
+\end{abstract}
+
+\section{Statement and formula}
+
+Let \(F^{(k)}_1=\cdots=F^{(k)}_k=1\) and let each subsequent term be
+the sum of the previous \(k\). Write \(W_i=F^{(k)}_{k+i}\) for
+\(i\ge 0\), and define
+\[
+  c_n(s;t)=[z^s]\prod_{i=0}^{n-1}(1+t z^{W_i}),
+  \qquad
+  J^{(k)}_r(t,x)=\sum_{n\ge 0}x^n\sum_{s\ge 0}c_n(s;t)^r.
+\]
+The variable \(x\) records the number of factors and \(t\) weights
+the selected terms. In Conjecture 5.6 of \cite{stanley}, Stanley
+predicts a representation
+\[
+  J^{(k)}_r(t,x)
+   =\frac{D(x^k;t,t^{k-1})}
+          {D(x^k;t,t^{k-1})-x B(x^k;t,t^{k-1})},
+\]
+where \(D(0;t,u)=1\), and \(D\) and \(B\) have coefficients polynomial
+in \(t,u\) and independent of \(k\). For each \(r\) there must be
+some \(m\ge 1\) such that both degrees in the first argument are at most
+\(m\), with \([y^m]B(y;t,t^{k-1})\ne 0\) as a polynomial in \(t\).
+The final clause of the conjecture is
+\(\deg_y B(y;1,1)\ge \deg_y D(y;1,1)\). This means that the
+highest nonzero coefficient index in Stanley's interleaved list
+\(1,a_1,a_2,\ldots\) is odd at \(t=u=1\).
+
+\begin{theorem}
+The conjecture holds with \(m=r-1\). In this representation, every
+coefficient index \(0,\ldots,2m+1\) gives a nonzero polynomial in \(t\)
+after substituting \(u=t^{k-1}\).
+\end{theorem}
+
+For \(1\le h,j\le r-1\), put
+\begin{align}
+  A_{hj}
+    &= \mathbf 1_{j\ge h}\binom{r-h}{j-h}t^{j-h}
+       +\mathbf 1_{j\le h}\binom{h}{j}t^{r-h+j}, \label{eq:raw}\\
+  U &= \diag(u^{r-h})_{h=1}^{r-1},\qquad M=AU,\qquad C=1+t^r.
+  \nonumber
+\end{align}
+Each summand in \eqref{eq:raw} is included only when its indicated
+inequality holds. Let \(v\) be the row vector with
+\(v_h=\binom rh t^h\), and let \(b\) be the column vector with
+\(b_h=t^{r-h}\). The polynomials in the theorem are
+\begin{equation}
+  D(y;t,u)=\det(I-yM),\qquad
+  B(y;t,u)=C D(y;t,u)+y\,vU\adj(I-yM)b. \label{eq:formula}
+\end{equation}
+
+\clearpage
+\section{Equal-weight binary arrays}
+
+The coefficient moment \(\sum_s c_n(s;t)^r\) counts arrays of \(r\)
+labeled binary rows, each of length \(n\), whose selected weights have
+the same sum in every row. An array contributes \(t\) raised to its
+total number of \(1\)'s. Read its columns in order of decreasing
+weight \(W_{n-1},\ldots,W_0\). A cut is a position after a column at
+which all row sums accumulated so far are equal. The initial position
+also counts as a cut. Each admissible array splits uniquely at its cuts.
+
+Write \(S_d=\sum_{i=0}^d W_i\) for \(d\ge 0\) and \(S_d=0\)
+for \(d<0\). The weights are strictly increasing and satisfy
+\begin{equation}
+   W_p>S_{p-2},\qquad 2W_p>S_{p-1}\quad(p\ge 0),\qquad
+   W_p>S_{p-1}\quad(0\le p<k). \label{eq:bounds}
+\end{equation}
+For the first bound, start with \(p=0,1\) and use
+\(W_{p+1}\ge W_p+W_{p-1}>S_{p-2}+W_{p-1}=S_{p-1}\) for
+\(p\ge 1\). Strict increase now gives the second bound, with \(p=0\)
+immediate. For the last bound, \(W_0=1\). At \(1\le p<k\),
+the defining recurrence gives \(W_p=S_{p-1}+k-p\) because its
+remaining \(k-p\) predecessors are initial ones.
+
+\begin{lemma}
+Starting from a cut, a constant column gives another cut. A
+nonconstant column starts a block in which the row sums split into
+two levels. While there are two levels, each stage consists of
+\(k-1\) forced columns and one decision column. The decision either
+restores equality or produces two levels again. The transition
+counts and weights depend only on the size \(h\) of the higher group.
+\end{lemma}
+
+\begin{proof}
+At the first nonconstant column, of weight \(W_q\), the higher
+group \(H\) consists of the rows with bit \(1\) and the lower group
+\(L\) consists of those with bit \(0\). The gap is \(W_q\).
+More generally, suppose just after a column of weight \(W_q\)
+that the two levels differ by \(W_q\). If \(q<k\), the remaining
+columns cannot close the gap by \eqref{eq:bounds}.
+
+Suppose \(q\ge k\). For any high row and low row to finish
+equal, the low bit minus the high bit must be \(1\) in
+each of the next \(k-1\) columns. Indeed, if it is at most \(0\)
+at weight \(W_p\) for \(q-k+1\le p\le q-1\), the largest
+possible correction is bounded by
+\[
+  S_{q-1}-W_p
+   = W_q+S_{q-k-1}-W_p
+   < W_q .
+\]
+The last inequality follows from \(W_p>S_{p-2}\) and
+\(p-2\ge q-k-1\). Hence every forced column is \(0\) on
+\(H\) and \(1\) on \(L\). After these columns the gap is
+\(W_{q-k}\). It stays positive throughout the forced columns.
+
+At the decision column \(p=q-k\), a \(1\) on any high row
+together with a \(0\) on any low row would create a difference
+\(2W_p>S_{p-1}\). Every high bit must therefore be at most every
+low bit. Assigning \(0\) to all high rows and \(1\) to all low
+rows restores equality. Every other allowed assignment has one
+of two forms.
+\begin{itemize}
+  \item All high bits are \(0\), and at least one low bit is \(0\).
+    The new high group consists of the old high rows and the low
+    rows with bit \(1\). If it has size \(j\), the new column
+    contributes \(\binom{r-h}{j-h}t^{j-h}\), with \(j\ge h\).
+  \item All low bits are \(1\), and at least one high bit is \(1\).
+    The new high group consists of the high rows with bit \(1\).
+    If it has size \(j\), the new column contributes
+    \(\binom hj t^{r-h+j}\), with \(j\le h\).
+\end{itemize}
+These two cases are disjoint and both give exactly two levels
+separated by \(W_p\).
+
+Conversely, a sequence of full stages ending in equality gives an
+admissible block at any placement, since each stage uses the same
+recurrence identity. The gap stays positive until the final decision.
+\end{proof}
+
+\clearpage
+\section{Generating function and coefficient support}
+
+A one-column block has generating function \(Cx\). In a
+longer block, the first column and the first \(k-1\) forced
+columns contribute the row vector \(x^k vU\) at \(u=t^{k-1}\).
+A nonfinal decision and its following \(k-1\) forced columns
+contribute \(x^k M\). A final decision contributes \(xb\).
+Thus the block generating function is
+\[
+  Cx + x^{k+1} vU(I-x^kM)^{-1}b .
+\]
+The unique decomposition into blocks, including the empty
+sequence of blocks, gives
+\[
+  J^{(k)}_r(t,x)
+  =\frac{1}{1-Cx-x^{k+1}vU(I-x^kM)^{-1}b}.
+\]
+Multiplying by \(D(x^k;t,u)\) in numerator and denominator gives
+\eqref{eq:formula} and the claimed rational form.
+
+Equation \eqref{eq:formula} gives the degree bound \(m=r-1\).
+For nonvanishing, the determinant identity for a rank-one update gives
+\begin{equation}
+  B(y;t,u)=C\det\!\left(I-y(A-bv/C)U\right). \label{eq:update}
+\end{equation}
+At \(t=0\), \(A=I\), \(b=0\), \(v=0\), and \(C=1\).
+Expand the coefficients in \eqref{eq:formula} and
+\eqref{eq:update} by principal minors. For a subset \(T\) of
+size \(\ell\), its factor from \(U\) is \(u^{\sum_{h\in T}(r-h)}\).
+The corresponding minor of \(A\), or the minor of
+\(A-bv/C\) multiplied by \(C\), has constant term \(1\) in \(t\).
+The unique smallest exponent of \(u\) occurs at
+\(T=\{r-\ell,\ldots,r-1\}\), with the empty choice at \(\ell=0\).
+After \(u=t^{k-1}\), both \([y^\ell]D\) and \([y^\ell]B\)
+therefore have lowest-degree term in \(t\) equal to
+\[
+  (-1)^\ell t^{(k-1)\ell(\ell+1)/2},
+  \qquad 0\le \ell\le r-1.
+\]
+This proves the asserted polynomial nonvanishing, including the
+highest generic coefficient of the denominator.
+
+\section{The degree at \(t=1\)}
+
+To check the last clause of the conjecture, specialize \(t=u=1\).
+In the rest of the proof \(M\) and \(v\) denote their specialized
+values. Now \(C=2\) and \(b=\mathbf 1\), the column of ones.
+Let \(R=M-\mathbf 1 v/2\), so that
+\(D(y;1,1)=\det(I-yM)\) and \(B(y;1,1)=2\det(I-yR)\).
+Both matrices are self-adjoint in the inner product with positive
+diagonal weight matrix \(V=\diag\bigl(\binom rh\bigr)\).
+Indeed for \(h<j\),
+\[
+  \binom rh M_{hj}=\binom rh\binom{r-h}{j-h}
+    =\binom rj\binom jh=\binom rj M_{jh},
+\]
+and \(V\mathbf 1 v=v^{\mathsf T}v\). Therefore the determinant
+degrees in \(y\) are respectively \(\rank M\) and \(\rank R\).
+
+\clearpage
+To compare the ranks, consider the following operator on homogeneous
+polynomials of degree \(r\) in \(X,Y\).
+\[
+  \mathcal T P=P(X,X+Y)+P(X+Y,Y).
+\]
+Its matrix for row vectors of coefficients in the monomials
+\(X^hY^{r-h}\) (\(0\le h\le r\)) has the
+interior-to-interior block \(M\), by the binomial theorem and
+\eqref{eq:raw}. The images of \(X^r\) and \(Y^r\) each have
+interior coefficient row \(v\). Choose \(P\) according to the parity
+of \(r\).
+\[
+P(X,Y)=
+\begin{cases}
+  (X-Y)^r, & r\text{ even},\\[2pt]
+  \dfrac{(X+Y)(X-2Y)(2X-Y)}{2}
+          (X^2-XY+Y^2)^{(r-3)/2}, & r\text{ odd}.
+\end{cases}
+\]
+In both cases \(P\) has coefficient \(1\) at each endpoint
+monomial. In the even case, \(\mathcal T P=X^r+Y^r\).
+In the odd case the quadratic factor after either substitution is
+\(X^2+XY+Y^2\), and the substituted cubics are opposite, so
+\(\mathcal T P=0\).
+
+Let \(p\) be the interior coefficient row of \(P\). Since
+\(\mathcal T P\) has zero interior, \(pM+2v=0\). Also
+\(p\mathbf 1=P(1,1)-2\), which is \(-2\) in the even case
+and \(-3\) in the odd case. It follows that
+\[
+  R=(I+\mathbf 1 p/4)M,\qquad
+  \det(I+\mathbf 1 p/4)=1+p\mathbf 1/4\ne 0.
+\]
+Hence \(\rank R=\rank M\), proving equality of the two
+degrees at \(t=u=1\). The highest nonzero coefficient in
+Stanley's ordering is consequently the one multiplying \(x\)
+times the highest power of \(x^k\), as required.
+
+\section{Prior work and verification}
+
+Stanley's Lemma 5.2 and Theorem 5.3 handle pairs of equal-weight
+words. The block argument above treats arbitrary
+\(r\), and the rank identity proves the degree clause. Ekhad and
+Zeilberger \cite{ez} computed weighted and unweighted special
+cases and proposed the dependence on \(t^{k-1}\) that Stanley
+incorporated into arXiv version 3. The subject of this proof is
+that revised statement. A literature search by title, arXiv
+identifier, and conjecture number through 28 November 2026
+located those calculations but no earlier general resolution
+of the revised statement.
+
+The companion script \texttt{verify\_stanley\_fibonacci.py} checks the
+block formula against direct multiplication with exact integers
+for \(2\le k\le10\), \(2\le r\le 13\), \(0\le n\le14\), and
+\(t\in\{-2,-1,0,1,2,3\}\). The proof applies to all parameters.
+
+\begin{thebibliography}{9}
+\bibitem{stanley}
+  Richard P. Stanley, \emph{Theorems and conjectures on some rational
+  generating functions}, \emph{European Journal of Combinatorics}
+  119 (2024), 103814. Conjecture 5.6 and numbering in
+  \href{https://arxiv.org/abs/2101.02131v3}{arXiv:2101.02131v3},
+  pp.~19--21.
+
+\bibitem{ez}
+  Shalosh B. Ekhad and Doron Zeilberger,
+  \emph{Automated generation of generating functions related to
+  generalized Stern's diatomic arrays}.
+  \href{https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimPDF/sternV2.pdf}
+  {Revised manuscript}, final section.
+\end{thebibliography}
+
+\end{document}

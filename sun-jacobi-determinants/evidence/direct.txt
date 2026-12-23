@@ -1,0 +1,2 @@
+mod 3: even 1, odd 2, determinant 2, Legendre symbol -1
+mod 1823: even 1054, odd 449, determinant 1089, Legendre symbol 1

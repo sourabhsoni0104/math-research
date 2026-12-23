@@ -1,0 +1,196 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.93in,top=0.97in,bottom=0.99in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{112F48}
+\definecolor{accent}{HTML}{006C69}
+\hypersetup{colorlinks=true,urlcolor=accent,pdftitle={Which algebraic integers are chromatic roots?}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink} GRAPH THEORY \enspace / \enspace RESEARCH NOTE}
+\fancyhead[R]{\small\sffamily\color{ink}13 DECEMBER 2026}
+\fancyfoot[L]{\small\rmfamily\color{ink}Which algebraic integers are chromatic roots?}
+\fancyfoot[R]{\rmfamily\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{\noindent{\Large\rmfamily\bfseries\color{ink}#1\enspace #2}\par\smallskip}
+\newcommand{\lab}[1]{\textcolor{accent}{\textbf{#1.}}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\raggedbottom
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\real}{\operatorname{Re}}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\done}{\hfill$\square$}
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}Which algebraic integers are chromatic roots?\par}
+\medskip
+{\large\color{accent}A proposed classification and three conjectures of Cameron and Morgan\par}
+\smallskip
+For a finite simple graph $G$, the chromatic polynomial $P_G(q)$ counts proper colorings with $q$ available colors at positive integers $q$. Call any complex zero of any such polynomial a \emph{chromatic root}. We take conjugates over $\Q$, including the number itself.
+
+\lab{Theorem} A complex number $\alpha$ is a chromatic root if and only if it belongs to one of the following two classes.
+\begin{itemize}
+\item A nonnegative integer.
+\item An algebraic integer outside $\Z$ all of whose real conjugates are strictly greater than $32/27$.
+\end{itemize}
+The condition on real conjugates is vacuous when there are none. A witnessing graph can always be taken connected.
+
+\lab{Necessity} Chromatic polynomials are monic over $\Z$, for instance by deletion and contraction. All conjugates of a root are roots. The real zero-free intervals are $(-\infty,0)$, $(0,1)$ and $(1,32/27]$ by the classical sign rules and Jackson's theorem [1, 2]. A noninteger algebraic integer has no rational conjugate. This proves necessity. Complete graphs realize all nonnegative integers.
+
+\lab{Consequences} The theorem gives the following statements, using the numbering of the published article [1].
+\begin{itemize}
+\item \textbf{Conjecture 4, translation.} For every algebraic integer $\alpha$, the number $\alpha+n$ is a chromatic root for every sufficiently large integer $n$. In fact, for $\alpha\notin\Z$ the exact test is $\xi+n>32/27$ for every real conjugate $\xi$.
+\item \textbf{Conjecture 5, multiplication.} If $\alpha$ is a chromatic root, so is $n\alpha$ for every positive integer $n$. Its conjugates are obtained by the same scaling.
+\item \textbf{Conjecture 14, powers.} If $\alpha$ is a chromatic root, so is $\alpha^p$ for every sufficiently large prime $p$. For each nonreal conjugate $z$, reality of $z^p$ requires $(z/\bar z)^p=1$. The ratio is different from one, so at most one prime works for each such $z$. Outside this finite set, real conjugates of the power can only come from real conjugates of $\alpha$, since every embedding of $\Q(\alpha^p)$ extends to $\Q(\alpha)$. The integer case is immediate.
+\end{itemize}
+
+\lab{Idea of the proof} Use a clique to name colors. A vertex outside it can choose one named color at a time. This turns products of two-terminal coloring ratios into a sum, with one summand per named color. By looking at all embeddings of $\Q(\alpha)$ at once we prove that nonnegative integer sums suffice. No approximation of a polynomial root is involved.
+\newpage
+\head{1}{Realizing an additive identity by a graph}
+Fix an algebraic integer $\alpha\notin\Z$ satisfying the real-conjugate condition. Write $K=\Q(\alpha)$ and $d=[K:\Q]$. Suppose for contradiction that $\alpha$ is not a chromatic root.
+
+\lab{Two-terminal counts} Let $H$ be a connected graph with two distinct nonadjacent terminals. For a prescribed color on each terminal, let $A_H(q)$ and $B_H(q)$ count extensions when the prescribed colors agree and differ respectively. Symmetry gives
+\[
+ qA_H(q)=P_{H/{\sim}}(q),\qquad
+ q(q-1)B_H(q)=P_{H+e}(q),
+\]
+where we identify the terminals, suppressing repeated edges, or add an edge between them. Thus $A_H,B_H$ are polynomials. Identities obtained by counting at all sufficiently large integers hold identically.
+
+For $s\in\Z_{\ge0}$ put
+\[
+ r_{H,s}=\frac{A_H(\alpha-s)}{B_H(\alpha-s)}\in K .
+\]
+Neither count can vanish. A vanishing count would give a graph with root $\alpha-s$. Joining that graph to a clique of order $s$ gives root $\alpha$, since the new polynomial is $\fall{q}{s}P(q-s)$, with $\fall{q}{s}=q(q-1)\cdots(q-s+1)$. The counts are also nonzero under every embedding of $K$.
+
+\lab{Palette lemma} Suppose $S$ is a nonnegative integer and $w_1,\ldots,w_r$ are products of ratios with shifts at most $S$. Repetitions are allowed. If
+\begin{equation}
+ \alpha-S+\sum_{i=1}^r(w_i-1)=0,
+\end{equation}
+then $\alpha$ is a chromatic root.
+
+\lab{Proof} Make a clique on $S$ reserved vertices and $r$ named vertices $v_1,\ldots,v_r$. Add a vertex $u$ adjacent to every reserved vertex and to none of the named ones. For each factor $r_{H,s}$ of $w_i$, put a fresh copy of $H$ between $u$ and $v_i$, using these as terminals. Join every internal vertex of this copy to the first $s$ reserved vertices. The terminals already avoid those colors. Internal vertices from different copies have no edges between them.
+
+After coloring the clique, there are $q-S-r$ choices of a new color for $u$. Each makes every terminal pair different. The other $r$ choices correspond to the named vertices. Choosing the color of $v_i$ makes exactly the pairs assigned to $i$ agree. Hence
+\begin{equation}
+ P_G(q)=\fall{q}{S+r}
+ \left(\prod_{\text{copies}} B_H(q-s)\right)
+ \left(q-S-r+\sum_{i=1}^r w_i(q)\right),
+\end{equation}
+where $w_i(q)$ replaces $\alpha$ by $q$ in the product. This rational-function identity is defined at $\alpha$. Equation (1) makes the last factor zero. We may omit empty products, and at least one nonempty product is necessary since $\alpha\notin\Z$. Thus $G$ is connected. \done
+\newpage
+\head{2}{From directions to integer multiplicities}
+Let $\mathcal W$ be the multiplicative monoid of all finite products of the ratios on page 2, allowing all nonnegative shifts for now. We will use the following property.
+\begin{equation}
+ \text{For every embedding }\sigma:K\longrightarrow\C
+ \text{ there is }u\in\mathcal W\text{ with }|\sigma(u)|>1.
+\end{equation}
+We establish (3) on page 5. The next step explains why separate growth suffices.
+
+\lab{Ambient space} Choose all real embeddings and one of each pair of conjugate nonreal embeddings. Let $V$ be the product of one copy of $\R$ per real embedding and one copy of $\C$ per chosen nonreal embedding, viewed as a real vector space. Write $[v]=(\sigma(v))_\sigma$. The vectors $[1],[\alpha],\ldots,[\alpha^{d-1}]$ form a real basis. Indeed, a real polynomial of degree less than $d$ vanishing at the chosen conjugates also vanishes at their conjugates and hence is zero. In this basis elements of $K$ have rational coordinates.
+
+\lab{Cone lemma} Suppose every nonzero real linear functional $L$ on $V$ takes a strictly negative value on some $[w-1]$, $w\in\mathcal W$. Then for some finite $S$, every element of $\Z[\alpha]$ is a sum of terms $w-1$ using shifts at most $S$, with nonnegative integer multiplicities.
+
+\lab{Proof} The strict negative half-spaces so obtained cover the unit sphere in the dual, so finitely many suffice. The convex hull of the corresponding vectors contains zero in its interior. Otherwise separation or a supporting hyperplane at zero gives a nonzero functional nonnegative on them all. Their nonnegative real cone is therefore all of $V$.
+
+Add to this finite list $[g^j-1]$ for $1\le j\le d$, where the length-two path with shift zero gives
+\[
+ g=\frac{\alpha-1}{\alpha-2}=1+z,\qquad z=(\alpha-2)^{-1}.
+\]
+Fix $S$ equal to the largest shift used anywhere in the enlarged list. For each listed vector $v$, write $-v$ as a nonnegative real combination of listed vectors. A representation with fewest nonzero coefficients uses linearly independent vectors. Otherwise subtract a multiple of a dependence, with its sign chosen to have a positive entry, until a coefficient first reaches zero. The independent system has rational data and hence rational coefficients. Clear denominators to express $-Dv$ as a nonnegative integer sum for some $D\ge1$. Adding $(D-1)v$ gives $-v$. Thus the additive monoid of this same finite list is a group.
+
+By binomial expansion the integral span of $g^j-1$ for $1\le j\le d$ contains $z,\ldots,z^d$. Write the monic minimal polynomial of $\alpha-2$ as $X^d+a_1X^{d-1}+\cdots+a_d$. Then
+\[
+ 1=-a_1z-\cdots-a_d z^d,\qquad
+ \alpha-2=-a_1-a_2z-\cdots-a_d z^{d-1}.
+\]
+Multiplying the first identity by successive powers of $\alpha-2$ gives all its positive powers by induction. This proves the lemma. \done
+
+In particular we can represent $S-\alpha$ \emph{after} fixing $S$. Equation (1) then gives the desired contradiction. It remains to verify the hypothesis of the cone lemma and (3).
+\newpage
+\head{3}{Excluding a separating functional}
+We assume (3) for this step. Every nonzero real linear functional on $V$ has the form
+\[
+ L([v])=\sum_{\sigma\ \mathrm{real}} c_\sigma\,\sigma(v)
+   +\sum_{\sigma\ \mathrm{nonreal}}\real(c_\sigma\,\sigma(v)),
+\]
+with real coefficients in the first sum and complex coefficients in the second. Its support consists of embeddings with $c_\sigma\ne0$.
+
+\lab{Breaking ties} For a length-two path shifted by $s$ the ratio is
+\[
+ g_s=\frac{\alpha-s-1}{\alpha-s-2}.
+\]
+For all sufficiently large integers $s$, the numbers $|\sigma(g_s)|$ are pairwise distinct across our chosen embeddings. To see this, at a conjugate $a+\ii b$ the squared modulus as a rational function of $s$ is
+\[
+ \frac{(s+1-a)^2+b^2}{(s+2-a)^2+b^2}.
+\]
+There is no cancellation, and the poles determine $a$ and $|b|$. Distinct chosen embeddings therefore give distinct rational functions, which agree at only finitely many $s$. Fix such an $s$ and put $h=g_s$. At nonreal embeddings the value of $h$ is nonreal.
+
+Choose any embedding in the support. By (3) some $u\in\mathcal W$ grows there in modulus. Among the supported embeddings maximizing $|\sigma(u)|$, let $\tau$ be the unique one maximizing $|\sigma(h)|$. For all sufficiently large integers $k$, the word
+\[
+ v=u^k h
+\]
+has unique maximum modulus on the support at $\tau$, and $\rho=|\tau(v)|>1$. If $\tau$ is nonreal we can choose such a $k$ with $\tau(v)$ nonreal. Indeed, two consecutive real values of $\tau(u)^k\tau(h)$ would force both $\tau(u)$ and $\tau(h)$ to be real.
+
+\lab{Real maximum} If $\tau$ is real, set $\xi=\tau(\alpha)>32/27$. It is not an integer. For $j=\lfloor \xi\rfloor-1\ge0$, $\tau(g_j)<0$ since $1<\xi-j<2$. Choose $b=1$ or $g_j$ so that $c_\tau\tau(b)<0$. Then
+\[
+ \rho^{-2n} L([b v^{2n}-1])\ \longrightarrow\ c_\tau\tau(b)<0.
+\]
+Every other supported embedding has strictly smaller modulus, and the constant term tends to zero after scaling.
+
+\lab{Nonreal maximum} Now write $\tau(v)=\rho\lambda$ with $|\lambda|=1$ and $\lambda\notin\R$. Then
+\[
+ \rho^{-n}L([v^n-1])=\real(c_\tau\lambda^n)+o(1).
+\]
+The real part is bounded away from zero on the negative side infinitely often. For a root of unity of order at least three the real parts sum to zero over a period and are not all zero. Otherwise the powers are dense on the unit circle by irrational rotation. Thus a negative value is again attained. This proves the required hypothesis. \done
+\newpage
+\head{4}{Growth at each conjugate}
+Write $\xi=\sigma(\alpha)$. It suffices for (3) to find a single shifted two-terminal ratio of modulus greater than one at $\xi$. Nonvanishing of the two counts at all conjugates follows from our contradiction assumption.
+
+\lab{Nonreal $\xi$} Choose an integer $s\ge0$ so large that $w=1-(\xi-s)$ satisfies $|w|>1$. Put $z=\xi-s$. For a path of length $\ell\ge2$ the ratio at $z$ is
+\begin{equation}
+ 1+\frac{z}{w^\ell-1}.
+\end{equation}
+Indeed, for $q$ colors the transition matrix has zeros on the diagonal and ones elsewhere. Raising it to power $\ell$ gives $A-B=(-1)^\ell$ and $A+(q-1)B=(q-1)^\ell$, proving (4). Since $w$ is nonreal, the rotation argument on page 4 gives a constant $\epsilon>0$ and arbitrarily large $\ell$ with
+\[
+ \real\big(z\bar w^\ell\big)>\epsilon |w|^\ell .
+\]
+Consequently $\real(z/(w^\ell-1))>0$ for such $\ell$ large enough, as seen by multiplying numerator and denominator by $\bar w^\ell-1$. This gives the required growth.
+
+\lab{Real $\xi>3/2$} The unshifted length-two path works because $(\xi-1)^2>(\xi-2)^2$. Equality at $3/2$ is irrelevant since $\xi$ is irrational.
+
+\lab{Real $32/27<\xi<3/2$} Write $\xi=1+u$, so $5/27<u<1/2$. The length-two path has ratio $-a_0=-u/(1-u)$ with $0<a_0<1$. Parallel copies multiply ratios. Two identical networks of ratio $b$ in series have ratio $(b^2+\xi-1)/(2b+\xi-2)$ by summing over the color of the shared vertex. Thus taking two parallel copies and then two of those in series maps a ratio $-a$ to $-F(a)$, where
+\[
+ F(a)=\frac{a^4+u}{1-u-2a^2},\qquad T=\sqrt{(1-u)/2}<1.
+\]
+If $a=T$, the different-color count of the composite vanishes, already excluded. For $a>T$ we have $|F(a)|>1$ unless $a=1$, since $a^4+u-(2a^2+u-1)=(a^2-1)^2$.
+
+On $[0,T)$ the map $F$ is strictly increasing and $F(a)>a$. Indeed the difference has numerator $(1+a)(u-a+a^2+a^3)$ and $a-a^2-a^3$ has maximum $5/27$ on $[0,\infty)$ at $1/3$. Starting at $a_0=F(0)$, the iterates must cross $T$ in finite time. Otherwise they tend to a fixed point below $T$ or to $T$ where $F$ diverges. Neither is possible.
+
+If the first value above $T$ equals $1$, start instead at $a_0^{2j+1}$, realized by an odd number of parallel paths. These starts approach zero from above. After one step they approach $a_0$ strictly from above. By continuity and strict increase through the finitely many steps below $T$, for large $j$ they then reach a value strictly above $1$. This proves (3), completing the theorem. \done
+\newpage
+\head{5}{Examples and exact reproduction}
+\lab{A purely imaginary root} Make a $5$-clique and connect a new vertex to each clique vertex by a separate path of length four, using fresh internal vertices. This is a graph on $21$ vertices. At $\alpha=\ii$ we have $(1-\ii)^4=-4$, so each path has ratio $1-\ii/5$ by (4). With $S=0$, equation (1) becomes $\ii+5(-\ii/5)=0$.
+
+\lab{A real conjugate below $3/2$} Royle [5] established that the Beraha number $B_{10}=(5+\sqrt5)/2$ occurs. The following calculation illustrates the series and parallel construction. Take $S=4$, one named vertex and one unshifted network obtained by applying the operation on page 5 once to the length-two path. At either root $q$ of $q^2-5q+5$ put $a=(q-1)/(q-2)$. The network ratio is
+\[
+ \frac{a^4+q-1}{2a^2+q-2}=5-q ,
+\]
+by reduction modulo the quadratic. The denominator is nonzero. This gives (1) on $11$ vertices. The smaller conjugate is about $1.382$.
+
+\lab{Finding certificates} A certificate can be found by enumerating networks and products. A zero terminal count gives a direct witness as on page 2. Otherwise take the basis $e_j=g^j-1$, $1\le j\le d$, of $K$ over $\Q$. It is a basis by the triangular binomial expansion and independence of $z,\ldots,z^d$ on page 3. Seek a nonnegative rational combination of available $w-1$ equal to $-\sum_j e_j$. The cone proof guarantees eventual success. Clearing denominators gives a zero relation with positive coefficients on every $e_j$. Add enough copies to the integral basis expansion of $S-\alpha$ to make all coefficients nonnegative.
+
+The accompanying scripts use rational arithmetic for construction and polynomial reduction over $\Z$ for verification. The verifier checks (2) after clearing denominators. It verifies examples independently of the separation proof. The method can produce very large graphs. No bound on practical running time is claimed.
+
+\medskip
+{\sffamily\bfseries\color{ink}References}\par
+{\small
+[1] P. J. Cameron and K. Morgan, \href{https://doi.org/10.37236/6578}{\emph{Algebraic properties of chromatic roots}}, Electron. J. Combin. 24 (2017), P1.21, Theorem 1 and Conjectures 4, 5, 14. The \href{https://arxiv.org/abs/1610.00424}{preprint} uses different numbering.
+
+[2] B. Jackson, \href{https://doi.org/10.1017/S0963548300000705}{\emph{A zero-free interval for chromatic polynomials of graphs}}, Combin. Probab. Comput. 2 (1993), 325--336.
+
+[3] A. Bohn, \href{https://doi.org/10.46298/dmtcs.3061}{\emph{Chromatic roots as algebraic integers}}, DMTCS Proceedings (2012). Background and low-degree translation results.
+
+[4] A. D. Sokal, \href{https://arxiv.org/abs/cond-mat/0012369}{\emph{Chromatic roots are dense in the whole complex plane}}, Combin. Probab. Comput. 13 (2004), 221--261. Background on paths, parallel composition and shifts.
+
+[5] G. F. Royle, \href{https://arxiv.org/abs/1807.08397}{\emph{Chromatic roots at 2 and at the Beraha number $B_{10}$}}, arXiv:1807.08397 (2018).\par}
+\end{document}

@@ -1,0 +1,108 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in,top=0.98in,bottom=1.02in]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{172C40}
+\definecolor{accent}{HTML}{006960}
+\usepackage[colorlinks=true,urlcolor=accent,pdftitle={The irreducible factors of Stanley's Sylow cycle polynomials for odd primes}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\head}[1]{{\color{ink}\LARGE\bfseries #1\par}\vspace{4pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\large\bfseries\color{accent}#1}\par}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\vv}{v_2}
+\newcommand{\lab}[1]{{\small\ttfamily #1}}
+\begin{document}
+\color{ink}
+\head{The irreducible factors of Stanley's Sylow\\[2pt]cycle polynomials for odd primes}
+Let $p$ be an odd prime and put $m=p-1$. Stanley counts the permutations in a Sylow $p$-subgroup of $S_{p^k}$ by their number of cycles. His recurrence [1, 2] takes the following form, where $f_0=X$ gives $f_1=X^p+mX$.
+\[
+    f_{k+1}=f_k G_k,\qquad
+    G_k=f_k^m+m p^{p^k-1}\qquad(k\geq 0).
+\]
+Stanley asks whether the new factors $G_k$ split over $\Q$ for $p\ne 5$.
+
+\subh{Theorem}
+For every $k\geq 0$, if $p\ne5$, then $G_k$ is irreducible over $\Q$. If $p=5$, put $u=5^{(5^k-1)/4}$. The complete factorization of $G_k$ over $\Q$ is
+\[
+        G_k=(f_k^2+2uf_k+2u^2)(f_k^2-2uf_k+2u^2).
+\]
+In particular, both displayed factors are irreducible. This answers Stanley's Exercise 4(g) and both parts of the odd-prime question in [3, \S7].
+
+\subh{Why two divisibilities suffice}
+Write $D=mp^k$. Induction gives $f_k$ monic of degree $p^k$, with zero constant term, so $G_k$ is monic of degree $D$. Take a monic irreducible factor $A$ over $\Q$, let $d=\deg A$, and put $B=G_k/A$. Gauss's lemma puts $A,B$ in $\Z[X]$.
+
+Suppose first that $p\ne5$. For a root $\alpha$ of $A$, the field $\Q(\alpha)$ contains
+\[
+  z=\frac{f_k(\alpha)}{p^{(p^k-1)/m}},\qquad z^m=-m,
+\]
+since $p\equiv1\pmod m$. On page 2 we prove that $X^m+m$ is irreducible. The tower law therefore gives $m=[\Q(z):\Q]\mid [\Q(\alpha):\Q]=d$.
+
+Independently, page 3 proves $p^k\mid d$ by comparing the powers of two dividing the constant terms of $A$ and $B$. As $\gcd(m,p^k)=1$, we have $D\mid d$. Thus $d=D$ and $A=G_k$. The same constant-term argument settles $p=5$ on page 3.
+\vfill
+{\small
+[1] R. P. Stanley, \href{https://math.mit.edu/~rstan/ec/newexer.pdf\#page=28}{Additional Exercises for Enumerative Combinatorics}, 10 Dec 2026, Ch.~7, Ex.~4(d)--(g), pp.~27--28.\\
+{}[2] R. P. Stanley, \href{https://mathoverflow.net/q/489315}{MathOverflow 489315}, addendum on other primes.\\
+{}[3] V. Jandhyala, \href{https://doi.org/10.5281/zenodo.24353376}{Counting cycles in a Sylow 2-subgroup}, v2, 18 Nov 2026, pp.~4--5.}
+\newpage
+\head{The binomial of degree $p-1$}
+We show $X^m+m$ is irreducible over $\Q$ for $p\ne5$. The proof separates one quadratic extension, where the exceptional prime becomes visible.
+
+\subh{A criterion that handles both signs}
+Let $K$ be a field of characteristic zero and $a\in K$. Suppose that for every prime $q$, neither $a$ nor $-a$ is a $q$th power in $K$. Then $X^n-a$ is irreducible over $K$ for every positive integer $n$.
+
+Indeed, induct on $n$, with $n=1$ immediate. Write $n=qr$ for a prime $q$. By the prime-degree binomial criterion, $X^q-a$ is irreducible. For clarity, any proper monic factor of degree $0<d<q$ would have signed constant term $c$ equal to the product of its roots, so $c^q=a^d$. As $a\ne0$ and $\gcd(d,q)=1$, Bézout's identity would make $a$ a $q$th power.
+
+Adjoin $\beta$ with $\beta^q=a$. Its norm is $(-1)^{q+1}a$. If either sign of $\beta$ were a prime power $b^\ell$ in $K(\beta)$, taking norms would give $N(b)^\ell=\pm a$. Thus the hypothesis persists. By induction $X^r-\beta$ is irreducible over $K(\beta)$. A root generates an extension of degree $rq$ over $K$ because its $r$th power is $\beta$. This proves the criterion.
+
+\subh{The first quadratic extension}
+Let $s^2=-m$. Then $L=\Q(s)$ is quadratic since $m>0$. We verify the criterion for $a=s$ in $L$.
+
+\textbf{Odd primes.} If $b^q=\pm s$ for an odd prime $q$, take norms to obtain $N(b)^q=m$. A rational number whose positive integral power is an integer is itself an integer, by reduction to lowest terms. Thus $m=c^q$ for an integer $c>1$. But $c+1$ is then a proper divisor of $c^q+1=p$.
+
+\textbf{Squares.} If $(u+vs)^2=\pm s$ for $u,v\in\Q$, comparison of coefficients gives $u^2=mv^2$ and $2uv=\pm1$. Consequently $m=4u^4$. Now $(2u)^4=4m$ forces $2u$ to be an even integer. Put $j=|u|\geq1$. We obtain
+\[
+ p=4j^4+1=(2j^2-2j+1)(2j^2+2j+1).
+\]
+Both factors exceed one for $j>1$, while $j=1$ gives precisely $p=5$.
+
+For $p\ne5$, the criterion now proves $X^{m/2}-s$ irreducible over $L$. For any root $w$ we have $s=w^{m/2}$, so
+\[
+ [\Q(w):\Q]=[\Q(w):L]\,[L:\Q]=(m/2)\cdot2=m.
+\]
+Since $w^m=-m$, this proves the desired binomial irreducibility.
+\newpage
+\head{The constant-term constraint}
+Modulo $m$, the recurrence gives $f_{k+1}\equiv f_k^p$, hence $f_k\equiv X^{p^k}$. Therefore, with $D=mp^k$, there is an $H\in\Z[X]$ such that
+\[
+ G_k=X^D+mH,\qquad H(0)=p^{p^k-1}\ \text{is odd}.
+\]
+We will use only these two properties and monicity. For any monic factorization $G_k=AB$ over $\Z$, write $d=\deg A$ and $v=\vv(m)$, where $\vv$ counts factors of two. Neither constant term vanishes.
+
+\subh{An exact equality from two inequalities}
+At every root $\alpha$ of $A$ we have $\alpha^D=-mH(\alpha)$. Multiply over the roots with multiplicity. The product of the values $H(\alpha)$ is the resultant $\res(A,H)$, an integer because $A$ is monic and both polynomials are integral. Hence
+\[
+ \big((-1)^d A(0)\big)^D=(-m)^d\res(A,H),
+ \qquad D\vv(A(0))\ge d v.
+\]
+The same argument for $B$ gives $D\vv(B(0))\ge (D-d)v$. Since $A(0)B(0)=mH(0)$ with $H(0)$ odd, the left sides add up to $Dv$. The right sides do too, so both inequalities are equalities. In particular,
+\[
+ \boxed{\quad d\,v=mp^k\,\vv(A(0)).\quad}
+\]
+Now $m$ is even and $2^v\le m<p$, so $0<v<p$. We can cancel $v$ modulo $p^k$, obtaining $p^k\mid d$. This completes the proof for $p\ne5$.
+
+\subh{The exceptional prime}
+For $p=5$, we have $m=4$ and $v=2$, so the equality simplifies to
+\[
+              d=2\cdot 5^k\,\vv(A(0)).
+\]
+Thus every nonconstant monic divisor has degree at least $2\cdot 5^k$. The two factors on page 1 multiply to $f_k^4+4u^4=G_k$ by the Sophie Germain identity. Both are monic of degree exactly $2\cdot 5^k$. Any proper factorization over $\Q$ would give a smaller nonconstant monic integral divisor, by Gauss's lemma. This proves both irreducibility assertions. \hfill$\square$
+\subh{Translation to the iterates in [3]}
+Put $T(X)=(X^p+mX)/p$ and $e_k=(p^k-1)/m$. Since $e_{k+1}=pe_k+1$, substitution in the recurrence gives $f_k=p^{e_k}T^{\circ k}(X)$ by induction. Consequently $G_k=p^{p^k-1}((T^{\circ k})^m+m)$. For $p=5$, the two factors likewise divide by $u^2$ to give $(T^{\circ k})^2\pm 2T^{\circ k}+2$. These scalar multiples preserve irreducibility over $\Q$.
+\vfill
+{\small\color{accent}\raggedright\textbf{Formal verification.}\enspace Lean 4.36.0 with Mathlib checked \lab{Lab.main\_theorem} and \lab{Lab.five}. The research log records the dependency checks and the limits of the literature search.\par}
+\end{document}

@@ -1,0 +1,208 @@
+% Standalone manuscript. Compile with Tectonic, or run pdflatex twice.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.08in,top=1in,bottom=1in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\definecolor{accent}{HTML}{175866}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Factorization of Sylow Cycle Polynomials for Odd Primes},
+  pdfsubject={Stanley's Additional Exercises, Chapter 7, Exercise 4(g)}]{hyperref}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\vTwo}{v_2}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape Sylow cycle polynomials}
+\fancyhead[R]{\small\color{accent}\nouppercase{\rightmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{#1}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\linespread{1.055}
+\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries Factorization of Sylow Cycle Polynomials\\[4pt]
+  for Odd Primes\par}
+  \vspace{9pt}
+  {\small\scshape 15 December 2026}
+\end{center}
+\begin{abstract}
+We determine the irreducible factors over $\Q$ of the cycle polynomial of a
+Sylow $p$-subgroup of $S_{p^k}$ for every odd prime $p$. Each step of Stanley's
+recurrence contributes one irreducible factor unless $p=5$, when it contributes
+two of equal degree. An exact formula for the $2$-adic valuation of a divisor's
+constant term settles the case $p=5$. For other odd primes we also use a
+field extension of degree $p-1$.
+\end{abstract}
+
+\section{Stanley's question}
+Let $p$ be an odd prime, $m=p-1$, and $P_k$ a Sylow $p$-subgroup of
+$S_{p^k}$. Write $f_k(X)=\sum_{\sigma\in P_k} X^{c(\sigma)}$, where
+$c(\sigma)$ counts cycles, including fixed points. Stanley's recurrence
+\cite{stanley,mo} gives $f_0=X$ and
+\begin{equation}\label{eq:rec}
+ f_{k+1}=f_k G_k,\qquad G_k=f_k^m+m p^{p^k-1}\qquad(k\ge 0).
+\end{equation}
+In particular, $f_1=X^p+mX$ and $f_k=X\prod_{j=0}^{k-1}G_j$.
+Stanley asks whether the factors $G_j$ split further for odd primes other than
+$5$. Jandhyala \cite[\S7]{jandhyala} also asks whether the two known factors
+at $5$ are irreducible.
+
+\begin{theorem}\label{thm:main}
+For every $k\ge 0$, the polynomial $G_k$ is irreducible over $\Q$ if $p\ne 5$.
+For $p=5$, put $u=5^{(5^k-1)/4}$. The factorization into monic irreducibles is
+\[
+ G_k=(f_k^2+2uf_k+2u^2)(f_k^2-2uf_k+2u^2).
+\]
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:rec}, $f_k$ is monic of degree $p^k$ and vanishes at zero.
+Thus $G_k$ is monic of degree $D=mp^k$. Let $A$ be a monic irreducible factor
+of $G_k$ over $\Q$, and let $d=\deg A$. Gauss's lemma gives $A,G_k/A\in\Z[X]$.
+
+Suppose $p\ne5$. As $p\equiv1\pmod m$, the integer $e=(p^k-1)/m$ is
+well defined. For any root $\alpha$ of $A$, the element $z=f_k(\alpha)/p^e$
+lies in $\Q(\alpha)$ and satisfies $z^m=-m$. Lemma~\ref{lem:base} and the
+tower law give
+\[
+ m=[\Q(z):\Q]\ \mid\ [\Q(\alpha):\Q]=d.
+\]
+Lemma~\ref{lem:val} gives $p^k\mid d$. Since $\gcd(m,p^k)=1$, we get
+$D\mid d$, forcing $A=G_k$.
+
+For $p=5$, Lemma~\ref{lem:val} gives $2\cdot5^k\mid d$. The displayed
+factors multiply to $f_k^4+4u^4=G_k$ by the Sophie Germain identity.
+Each has degree $2\cdot5^k$, so both are irreducible.
+\end{proof}
+\newpage
+
+\section{The binomial of degree \texorpdfstring{$p-1$}{p-1}}
+The reason for passing first to a quadratic extension is that the norm of
+a root of a binomial can introduce a minus sign. We keep track of both signs
+throughout the induction.
+
+\begin{lemma}\label{lem:norm}
+Let $K$ be a field of characteristic zero and $a\in K$. Suppose that for
+every prime $q$, neither $a$ nor $-a$ is a $q$th power in $K$.
+Then $X^n-a$ is irreducible over $K$ for every $n\ge1$.
+\end{lemma}
+
+\begin{proof}
+Induct on $n$, allowing $K$ and $a$ to vary. The case $n=1$ is immediate.
+For $n>1$, choose a prime $q$ dividing $n$ and write $n=qr$.
+
+First, $X^q-a$ is irreducible. Otherwise, choose a proper monic factor of
+degree $d$ with $0<d<q$. The product $c$ of its roots, counted with
+multiplicity, is its constant term times $(-1)^d$, so $c\in K$ and $c^q=a^d$.
+Take integers $i,j$ with $di+qj=1$. Since $a\ne0$, we have
+$a=(c^i a^j)^q$, a contradiction.
+
+Choose $\beta$ with $\beta^q=a$ and put $E=K(\beta)$. We have
+$[E:K]=q$ and $N_{E/K}(\beta)=(-1)^{q+1}a$.
+If $b^\ell=\pm\beta$ for some $b\in E$ and some prime $\ell$, taking norms
+gives $N_{E/K}(b)^\ell=\pm a$. This contradicts the hypothesis over $K$.
+
+The induction hypothesis now gives irreducibility of $X^r-\beta$ over $E$.
+For any root $w$, we have $\beta=w^r$, hence $E\subseteq K(w)$ and
+$[K(w):K]=rq=n$. Since $w^n=a$, the claim follows.
+\end{proof}
+
+\begin{lemma}\label{lem:base}
+If $p$ is an odd prime other than $5$ and $m=p-1$, then $X^m+m$
+is irreducible over $\Q$.
+\end{lemma}
+
+\begin{proof}
+Choose $s$ with $s^2=-m$. Since $m>0$, the field $L=\Q(s)$ is quadratic.
+We check the hypotheses of Lemma~\ref{lem:norm} for $s$ over $L$.
+
+For an odd prime $q$, an equality $b^q=\pm s$ in $L$ would imply
+$N_{L/\Q}(b)^q=m$. A rational number whose positive integral power is an
+integer is itself an integer, as is seen by writing it in lowest terms.
+Hence $m=c^q$ for an integer $c>1$. But $c+1$ would then be a proper
+divisor of $c^q+1=p$.
+
+For $q=2$, suppose $(x+ys)^2=\pm s$ with $x,y\in\Q$. Equating coefficients
+gives $x^2=my^2$ and $2xy=\pm1$. Thus $m=4x^4$. Since $(2x)^4=4m$,
+the number $2x$ is an integer and is even. Put $j=|x|\in\Z_{\ge1}$. Then
+\[
+ p=4j^4+1=(2j^2-2j+1)(2j^2+2j+1).
+\]
+Both factors exceed one when $j>1$, while $j=1$ gives $p=5$.
+
+Lemma~\ref{lem:norm} now shows that $X^{m/2}-s$ is irreducible over $L$.
+For a root $w$, the relation $s=w^{m/2}$ gives
+$[\Q(w):\Q]=(m/2)\cdot2=m$. Since $w^m=-m$, this proves the lemma.
+\end{proof}
+\newpage
+
+\section{The valuation of the constant term}
+Write $\vTwo(t)$ for the exponent of $2$ in a nonzero integer $t$.
+The following identity applies to every monic divisor, including reducible ones.
+
+\begin{lemma}\label{lem:val}
+Let $p$ be any odd prime, $m=p-1$, $D=mp^k$, and $v=\vTwo(m)$.
+If $A\in\Z[X]$ is a monic divisor of $G_k$ of degree $d$, then
+\begin{equation}\label{eq:val}
+ d\,v=D\,\vTwo(A(0)).
+\end{equation}
+In particular, $p^k\mid d$. If $p=5$, then $2\cdot 5^k\mid d$.
+\end{lemma}
+
+\begin{proof}
+Modulo $m$, equation~\eqref{eq:rec} gives $f_{k+1}\equiv f_k^p$.
+Starting from $f_0=X$ yields $f_k\equiv X^{p^k}$. Since $f_k(0)=0$, we get
+\[
+ G_k=X^D+mH,\qquad H\in\Z[X],\qquad H(0)=p^{p^k-1}.
+\]
+In particular $H(0)$ is odd. Write $G_k=AB$ with $B\in\Z[X]$ monic.
+Both constant terms are nonzero.
+
+Every root $\alpha$ of $A$ satisfies $\alpha^D=-mH(\alpha)$. Multiplying
+over the roots with multiplicity gives
+\[
+ \big((-1)^d A(0)\big)^D=(-m)^d\Res(A,H).
+\]
+Indeed, since $A$ is monic, the product of the values $H(\alpha)$ is
+the resultant $\Res(A,H)$, an integer. Taking valuations gives the first
+inequality below. Applying the same argument to $B$ gives the second.
+\[
+ D\,\vTwo(A(0))\ge dv,\qquad D\,\vTwo(B(0))\ge (D-d)v.
+\]
+The left sides sum to $Dv$ because $A(0)B(0)=mH(0)$ with $H(0)$ odd.
+The right sides also sum to $Dv$, so both inequalities are equalities.
+
+Finally $m$ is even and $2^v\le m<p$, so $0<v<p$. Thus $v$ is coprime to
+$p^k$ and \eqref{eq:val} gives $p^k\mid d$. At $p=5$, we have $m=4$ and
+$v=2$, so $d=2\cdot5^k\,\vTwo(A(0))$.
+\end{proof}
+
+\paragraph{The equivalent question for iterates.}
+In the notation of \cite[\S7]{jandhyala}, put $T(X)=(X^p+mX)/p$ and
+$e_k=(p^k-1)/m$. As $e_{k+1}=pe_k+1$, induction gives
+$f_k=p^{e_k}T^{\circ k}(X)$. Hence $G_k=p^{p^k-1}((T^{\circ k})^m+m)$.
+At $p=5$, dividing the two factors in Theorem~\ref{thm:main} by $u^2$
+gives $(T^{\circ k})^2\pm2T^{\circ k}+2$. These nonzero rational scalars
+preserve irreducibility.
+
+\paragraph{Formal verification.}
+Lean 4.36.0 with Mathlib checked both cases in \texttt{Lab.main\_theorem}
+and \texttt{Lab.five}.
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{stanley} R. P. Stanley, \href{https://math.mit.edu/~rstan/ec/newexer.pdf\#page=28}{\emph{Additional Exercises for Enumerative Combinatorics}},
+10 Dec 2026, Ch.~7, Ex.~4(d)--(g), pp.~27--28.
+\bibitem{mo} R. P. Stanley, \href{https://mathoverflow.net/q/489315}{\emph{Unexpected factorization of a polynomial defined recursively}},
+MathOverflow 489315, addendum.
+\bibitem{jandhyala} V. Jandhyala, \href{https://doi.org/10.5281/zenodo.24353376}{\emph{Counting cycles in a Sylow 2-subgroup}},
+v2, 18 Nov 2026, \S7, pp.~4--5.
+\end{thebibliography}}
+\end{document}

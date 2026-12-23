@@ -1,0 +1,488 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathcal{R}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\Up}{\mathsf{U}}
+\newcommand{\Dn}{\mathsf{D}}
+
+\title[Peak-weighted Dyck paths and a Riccati equation]{Peak-weighted Dyck paths and a Riccati equation:\\ a proof of a conjecture of Peter Bala (OEIS A258219)}
+\date{28 November 2026}
+
+\begin{document}
+
+\begin{abstract}
+For a Dyck path $P$ give each peak $p=(x_p,y_p)$ the weight $(x_p+k\,y_p)/y_p$, and let
+$A(n,k)$ be the total weight of the Dyck paths of semilength $n$ (OEIS A258219).
+In 2022 Peter Bala conjectured that $G_k(x)=\sum_n A(n,k)x^n$ satisfies the Riccati equation
+$2x^2G_k'+1+(kx-1)G_k+xG_k^2=0$, and hence has the Stieltjes continued fraction with
+coefficients $k+1,3,k+3,5,k+5,7,\dots$. We prove this, in the more general form where the
+peak weight is $(\alpha x_p+\beta y_p)/y_p$ with two indeterminates $\alpha,\beta$: the
+generating function $F$ is the unique power-series solution of
+$2\alpha x^2F'+1+((\alpha+\beta-1)x-1)F+xF^2=0$. Equivalently its coefficients satisfy
+$a_{n+1}=(2\alpha n+\alpha+\beta-1)a_n+\sum_{i=0}^{n}a_ia_{n-i}$, and $F$ is the S-fraction
+with coefficients $c_{2j-1}=(2j-1)\alpha+\beta$, $c_{2j}=2j\alpha+1$. The proof
+encodes weighted \emph{prefixes} of Dyck paths in a two-variable generating function
+$B(x,q)$. This function satisfies a linear first-order partial differential equation that
+determines it uniquely, and $B=(1-q)F/(1-qF)$ solves that equation exactly when $F$ satisfies
+the Riccati equation. Along the way we get the refinement that the total weight of the
+prefixes ending with an up-step at height $h$ with $d$ down-steps is $[x^d]F^h$. Special
+cases include the observations of A.~P.~Heinz that the columns $k=0,1,2$ of A258219 are
+A005411, A000698 and A005412 (A005411 and A005412 count Feynman diagrams in QED), and a
+Riccati equation for the companion array A258222. In an appendix we also give a short bijective proof of another
+conjecture of Bala (OEIS A048285, A138155): a generating function for Dyck paths with
+weakly increasing peaks.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A \emph{Dyck path} of semilength $n$ is a lattice path from $(0,0)$ to $(2n,0)$ with steps
+$\Up=(1,1)$ and $\Dn=(1,-1)$ that never goes below the $x$-axis; $\D_n$ denotes the set of
+these paths ($|\D_n|$ is the Catalan number). A \emph{peak} is a lattice point visited
+between two consecutive steps $\Up\Dn$; we write $p=(x_p,y_p)$ for its coordinates, so
+$y_p\ge 1$.
+
+In May 2015 A.~P.~Heinz added to the OEIS the square array~\cite{A258219}
+\[
+  A(n,k)\;=\;\sum_{P\in\D_n}\ \prod_{p\text{ peak of }P}\frac{x_p+k\,y_p}{y_p}
+  \qquad(n,k\ge 0),
+\]
+with rows $1;\ 1,2,3,\dots;\ 4,10,18,28,\dots;\ 25,74,153,268,\dots$. Although the individual
+weights are fractions, all the totals turned out to be integers. Heinz noted that the columns
+$k=0,1,2$ coincide (empirically) with three classical sequences, A005411, A000698 (shifted)
+and A005412 (shifted)~\cite{A005411,A000698,A005412}. A005411 and A005412 count non-vanishing
+Feynman diagrams in quantum electrodynamics~\cite{CLP}, and A000698 counts, among other
+things, indecomposable perfect matchings. On 28 July 2022 Peter Bala added the following to
+the entry.
+
+\begin{conjecture}[P.~Bala, OEIS A258219]\label{conj:bala}
+Let $G(k,x)=\sum_{n\ge 0}A(n,k)x^n$. Then, for every $k$, $G(k,x)$ satisfies the
+Riccati differential equation
+\[
+  2x^2\,\frac{d}{dx}G(k,x)+1+(kx-1)\,G(k,x)+x\,G(k,x)^2=0,
+\]
+and hence, by Stokes~\cite{Stokes}, has the continued fraction representation
+\[
+  G(k,x)=\cfrac{1}{1-\cfrac{(k+1)x}{1-\cfrac{3x}{1-\cfrac{(k+3)x}{1-\cfrac{5x}{1-\cfrac{(k+5)x}{1-\cfrac{7x}{1-\cdots}}}}}}}
+\]
+of Stieltjes type.
+\end{conjecture}
+
+When this note was written (November 2026), the OEIS entry still listed the statement as a
+conjecture (its last revision, \#30, dates from 15 August 2022), and we did not find a proof
+in the literature. We prove it, in a two-parameter generalization.
+
+\emph{Note added (December 2026).} On 28 November 2026, independently of this work, a
+machine-checked (Lean) proof of the conjecture for nonnegative integers $k$ was merged into
+the repository of the lefttosolve.com project~\cite{LTS}. The proof given here is a short
+human-readable argument and covers the two-parameter generalization below.
+
+\subsection*{Main result}
+Let $\alpha,\beta$ be indeterminates, $\R=\mathbb{Q}[\alpha,\beta]$, and
+\begin{equation}\label{eq:an}
+  a_n=a_n(\alpha,\beta)\;=\;\sum_{P\in\D_n}\ \prod_{p\text{ peak of }P}\frac{\alpha x_p+\beta y_p}{y_p}\ \in\R .
+\end{equation}
+Thus $A(n,k)=a_n(1,k)$, and the companion array A258222~\cite{A258222}, which has peak weight
+$(kx_p+y_p)/y_p$, is $a_n(k,1)$.
+
+\begin{theorem}\label{thm:main}
+The series $F(x)=\sum_{n\ge0}a_n x^n\in\R[[x]]$ is the unique formal power series solution of
+\begin{equation}\label{eq:riccati}
+  \Ric(F)\;:=\;2\alpha x^2F'(x)+1+\big((\alpha+\beta-1)x-1\big)F(x)+xF(x)^2\;=\;0 .
+\end{equation}
+Equivalently, $a_0=1$ and
+\begin{equation}\label{eq:rec}
+  a_{n+1}=(2\alpha n+\alpha+\beta-1)\,a_n+\sum_{i=0}^{n}a_i\,a_{n-i}\qquad(n\ge 0).
+\end{equation}
+Moreover $F$ is the Stieltjes continued fraction
+\begin{equation}\label{eq:sfrac}
+  F(x)=\cfrac{1}{1-\cfrac{c_1x}{1-\cfrac{c_2x}{1-\cfrac{c_3x}{1-\cdots}}}}\,,\qquad
+  c_{2j-1}=(2j-1)\alpha+\beta,\quad c_{2j}=2j\alpha+1 ,
+\end{equation}
+and consequently, for every $n$,
+\begin{equation}\label{eq:twoweights}
+  \sum_{P\in\D_n}\ \prod_{\text{peaks }p}\frac{\alpha x_p+\beta y_p}{y_p}
+  \;=\;\sum_{P\in\D_n}\ \prod_{\substack{\text{down-steps of }P\\ \text{from height }h\text{ to }h-1}} c_h .
+\end{equation}
+\end{theorem}
+
+Since \eqref{eq:an} and \eqref{eq:rec} are polynomial identities in $\alpha,\beta$, they hold for
+all complex (in particular all integer) values of the parameters.
+
+\begin{corollary}[Bala's conjecture]\label{cor:bala}
+Conjecture~\ref{conj:bala} is true: for $\alpha=1,\beta=k$, \eqref{eq:riccati} is
+$2x^2G'+1+(kx-1)G+xG^2=0$, and \eqref{eq:sfrac} has coefficients
+$c_1,c_2,c_3,\dots=k+1,3,k+3,5,k+5,7,\dots$. Equivalently,
+$A(n+1,k)=(2n+k)A(n,k)+\sum_{i=0}^nA(i,k)A(n-i,k)$.
+\end{corollary}
+
+\begin{corollary}[the companion array A258222]\label{cor:258222}
+For the peak weight $(kx_p+y_p)/y_p$ ($\alpha=k,\beta=1$) the generating function satisfies
+$2kx^2G'+1+(kx-1)G+xG^2=0$. Its S-fraction has coefficients $c_h=hk+1$ for all $h$, so
+\[
+  \sum_{P\in\D_n}\prod_{\text{peaks}}\frac{kx_p+y_p}{y_p}=\sum_{P\in\D_n}\ \prod_{\text{down-steps from height }h}(1+hk).
+\]
+\end{corollary}
+
+\begin{corollary}[Heinz's observations]\label{cor:heinz}
+The columns $k=0,1,2$ of A258219 satisfy the Riccati equations
+\[
+  2x^2G'=-1+G-xG^2,\qquad 2x^2G'=-1+(1-x)G-xG^2,\qquad 2x^2G'=-1+(1-2x)G-xG^2,
+\]
+and have the S-fractions with coefficients $(1,3,3,5,5,7,\dots)$, $(2,3,4,5,\dots)$ and
+$(3,3,5,5,7,7,\dots)$. After the change of variables used there, these are the Riccati
+equations recorded in the OEIS entries~\cite{A005411,A000698,A005412} for A005411, A000698
+and A005412. For A005411 and A005412 the entries attribute them to
+equations (3.53) and (3.55) of Cvitanovi\'c, Lautrup and Pearson~\cite{CLP}. Hence
+$A(n,0)=\mathrm{A005411}(n)$, $A(n,1)=\mathrm{A000698}(n+1)$ and
+$A(n,2)=\mathrm{A005412}(n+1)$ for all $n\ge 0$, with the OEIS offsets. For $k=1$ no external
+input is needed. By Flajolet's theorem the S-fraction with $c_h=h+1$ counts Dyck paths in
+which every up-step ending at height $h$ carries one of $h+1$ labels, and this is
+D.~Callan's description of A000698 recorded in~\cite{A000698}.
+\end{corollary}
+
+\begin{example}
+For $n=2$: $\Up\Dn\Up\Dn$ has peaks $(1,1),(3,1)$ and $\Up\Up\Dn\Dn$ has the single peak $(2,2)$,
+so $a_2=(\alpha+\beta)(3\alpha+\beta)+(\alpha+\beta)=(\alpha+\beta)(3\alpha+\beta+1)$, in agreement
+with \eqref{eq:rec}: $a_1=\alpha+\beta$ and $a_2=(3\alpha+\beta-1)a_1+2a_1$. On the right of
+\eqref{eq:twoweights}: $c_1^2+c_2c_1=(\alpha+\beta)(3\alpha+\beta+1)$. For $\alpha=1$ this gives
+$A(2,k)=(k+1)(k+4)$, which is $4,10,18,28,\dots$.
+\end{example}
+
+\subsection*{Idea of the proof}
+Weights that depend on the \emph{absolute} position $x_p$ break the usual first-return
+decomposition: moving a factor of a path changes the weights of its peaks. We therefore
+work with \emph{prefixes} of Dyck paths and record, in a two-variable generating function
+$B(x,q)$ ($x$ marks down-steps and $q$ the final height), the total weight of the prefixes
+that end with a down-step. Appending a step translates into a linear first-order partial
+differential equation for $B$ (Lemma~\ref{lem:fe}). Its solution is unique
+(Lemma~\ref{lem:unique}), and we can write it down explicitly: $B=(1-q)F/(1-qF)$ satisfies the
+equation exactly when $F$ satisfies \eqref{eq:riccati} (Lemma~\ref{lem:explicit}). We found
+this closed form by computing $B$ numerically and noticing the pattern
+$[q^h]B=F^h(F-1)$. Setting $q=0$ proves the theorem.
+
+\section{Prefixes and a functional equation}
+
+A \emph{prefix} is a word $\pi=s_1\cdots s_m\in\{\Up,\Dn\}^m$ every initial segment of which
+contains at least as many $\Up$'s as $\Dn$'s. We read it as a lattice path starting at
+$(0,0)$. Its peaks are the indices $1\le i<m$ with $s_i=\Up$, $s_{i+1}=\Dn$; the peak has
+coordinates $(i,h_i)$, where $h_i$ is the height after $i$ steps. Note that a final
+up-step is \emph{not} a peak of $\pi$. The weight of $\pi$ is
+\[
+  w(\pi)=\prod_{\text{peaks }p\text{ of }\pi}\frac{\alpha x_p+\beta y_p}{y_p}\in\R ,
+\]
+which agrees with \eqref{eq:an} when $\pi$ is a Dyck path. For $d,h\ge 0$ let
+$A_{d,h}$ be the total weight of the prefixes with $d$ down-steps and final height $h$ that
+end with an up-step, and $B_{d,h}$ the total weight of those that are empty or end with a
+down-step. (Such prefixes have $d+h$ up-steps and length $2d+h$.) Every nonempty Dyck path
+ends with a down-step, so
+\begin{equation}\label{eq:aB}
+  a_n=B_{n,0}\qquad(n\ge0).
+\end{equation}
+
+\begin{lemma}\label{lem:rec}
+We have $A_{d,0}=0$, $B_{0,0}=1$, $B_{0,h}=0$ for $h\ge1$, and
+\begin{align}
+  A_{d,h}&=A_{d,h-1}+B_{d,h-1} && (d\ge0,\ h\ge1), \label{eq:recA}\\
+  B_{d,h}&=B_{d-1,h+1}+\frac{\alpha(2d+h-1)+\beta(h+1)}{h+1}\,A_{d-1,h+1} && (d\ge1,\ h\ge0). \label{eq:recB}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The boundary values are clear. Deleting the last step maps the prefixes counted by $A_{d,h}$
+bijectively onto those counted by $A_{d,h-1}$ and $B_{d,h-1}$. It preserves the weight,
+because appending an up-step creates no peak and destroys none. Deleting the last step also
+maps the prefixes counted by $B_{d,h}$ ($d\ge1$) bijectively onto those counted by
+$A_{d-1,h+1}$ and $B_{d-1,h+1}$. If $\pi=\pi'\Dn$ with $\pi'$ ending in a down-step, then $\pi$
+and $\pi'$ have the same peaks. If $\pi'$ ends in an up-step, then $\pi$ has exactly one more
+peak, at the endpoint of $\pi'$, namely $(2(d-1)+(h+1),\,h+1)=(2d+h-1,\,h+1)$. This gives the
+factor in \eqref{eq:recB}.
+\end{proof}
+
+Let $A(x,q)=\sum A_{d,h}x^dq^h$ and $B(x,q)=\sum B_{d,h}x^dq^h$ in $\R[[x,q]]$, and write
+$\theta_x=x\,\partial/\partial x$ and $\theta_q=q\,\partial/\partial q$ (derivations of
+$\R[[x,q]]$).
+
+\begin{lemma}[functional equation]\label{lem:fe}
+$(1-q)A=qB$, and
+\begin{equation}\label{eq:E}
+  q(1+\theta_q)(B-1)\;=\;x\Big[\theta_qB+\big((\alpha+\beta)\theta_q+2\alpha\theta_x\big)A\Big].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:recA}, $A=q(A+B)$. For \eqref{eq:E} compare coefficients of $x^dq^{h+1}$
+($d,h\ge0$); the coefficients of $x^dq^0$ vanish on both sides. On the left we get
+$(h+1)(B_{d,h}-[d=h=0])$. On the right we get $0$ if $d=0$, and if $d\ge1$ we get
+$(h+1)B_{d-1,h+1}+\big((\alpha+\beta)(h+1)+2\alpha(d-1)\big)A_{d-1,h+1}$. Since
+$(\alpha+\beta)(h+1)+2\alpha(d-1)=\alpha(2d+h-1)+\beta(h+1)$, the case $d\ge1$ is $(h+1)$
+times \eqref{eq:recB}, and the case $d=0$ is the boundary condition on $B_{0,h}$.
+\end{proof}
+
+\begin{lemma}[uniqueness]\label{lem:unique}
+If $\widetilde B\in\R[[x,q]]$ satisfies \eqref{eq:E} with $A$ replaced by
+$\widetilde A:=q\widetilde B/(1-q)$, then $\widetilde B=B$.
+\end{lemma}
+
+\begin{proof}
+The difference $\Delta=\widetilde B-B$ satisfies the homogeneous equation
+$q(1+\theta_q)\Delta=x[\theta_q\Delta+((\alpha+\beta)\theta_q+2\alpha\theta_x)(q\Delta/(1-q))]$.
+Suppose $\Delta\ne0$, and let $d$ be the least exponent of $x$ that occurs in $\Delta$, with
+coefficient $\Delta_d(q)\ne0$. Multiplication by $q/(1-q)$, $\theta_q$ and $\theta_x$ do not
+lower the $x$-adic order, so the right-hand side is $O(x^{d+1})$. Comparing coefficients of
+$x^d$ gives $q(1+\theta_q)\Delta_d=0$. But
+$q(1+\theta_q)\sum_h \delta_hq^h=\sum_h(h+1)\delta_hq^{h+1}$, so every $\delta_h=0$, a
+contradiction.
+\end{proof}
+
+\begin{lemma}[explicit solution]\label{lem:explicit}
+Let $F\in\R[[x]]$ with $F(0)=1$, and put
+\[
+  B^{*}=\frac{(1-q)F}{1-qF},\qquad A^{*}=\frac{qF}{1-qF}=\frac{q\,B^{*}}{1-q}.
+\]
+Then
+\[
+  q(1+\theta_q)(B^*-1)-x\Big[\theta_qB^*+\big((\alpha+\beta)\theta_q+2\alpha\theta_x\big)A^*\Big]
+  \;=\;-\frac{q}{(1-qF)^2}\,\Ric(F),
+\]
+with $\Ric(F)$ as in \eqref{eq:riccati}. In particular, $B^*$ satisfies \eqref{eq:E} if and only
+if $\Ric(F)=0$.
+\end{lemma}
+
+\begin{proof}
+The series $1-qF$ has constant term $1$, so it is invertible in $\R[[x,q]]$. Direct
+differentiation gives
+\[
+  \theta_qA^*=\frac{qF}{(1-qF)^2},\qquad
+  \theta_xA^*=\frac{qxF'}{(1-qF)^2},\qquad
+  \theta_qB^*=\frac{qF(F-1)}{(1-qF)^2}.
+\]
+Furthermore
+$B^*-1+\theta_qB^*=\big[(1-q)F(1-qF)-(1-qF)^2+qF(F-1)\big]/(1-qF)^2=(F-1)/(1-qF)^2$:
+all the terms in $q$ and $q^2$ of the numerator cancel. Hence the left-hand side equals
+\begin{align*}
+  &\frac{q}{(1-qF)^2}\Big[(F-1)-x\big(F(F-1)+(\alpha+\beta)F+2\alpha xF'\big)\Big]\\
+  &\qquad=-\frac{q}{(1-qF)^2}\Big[2\alpha x^2F'+1+\big((\alpha+\beta-1)x-1\big)F+xF^2\Big].
+\end{align*}
+Since $q$ is not a zero divisor and $(1-qF)^{-2}$ is a unit, the last claim follows.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+\subsection*{The Riccati equation}
+Comparing coefficients of $x^0$ and of $x^{n+1}$ in \eqref{eq:riccati} gives $1-f_0=0$ and
+$2\alpha n f_n+(\alpha+\beta-1)f_n-f_{n+1}+\sum_{i=0}^nf_if_{n-i}=0$. So \eqref{eq:riccati}
+has exactly one solution $F=\sum f_nx^n\in\R[[x]]$, and its coefficients are given by the
+recurrence \eqref{eq:rec}. By Lemma~\ref{lem:explicit}, $B^*=(1-q)F/(1-qF)$ satisfies
+\eqref{eq:E}; by Lemma~\ref{lem:unique}, $B^*=B$. Taking the coefficient of $q^0$ and
+using \eqref{eq:aB},
+\[
+  \sum_{n\ge0}a_nx^n=\sum_{n\ge0}B_{n,0}x^n=B^*(x,0)=F(x).
+\]
+This proves \eqref{eq:riccati} and \eqref{eq:rec}. \qed
+
+\begin{corollary}[weighted prefixes]\label{cor:prefix}
+For all $d\ge0$ and $h\ge1$,
+\[
+  A_{d,h}=[x^d]\,F(x)^h,\qquad B_{d,h}=[x^d]\,F(x)^h\big(F(x)-1\big).
+\]
+\end{corollary}
+\begin{proof}
+Expand $A=qF/(1-qF)=\sum_{h\ge1}q^hF^h$ and
+$B=(1-q)F/(1-qF)=F+\sum_{h\ge1}q^h(F^{h+1}-F^h)$.
+\end{proof}
+
+\subsection*{The continued fraction}
+For $\mu,\nu\in\R$ put
+$\Ric_{\mu,\nu}(H)=2\alpha x^2H'+1-(1-\mu x)H+\nu xH^2$, so that
+$\Ric=\Ric_{\alpha+\beta-1,\,1}$.
+
+\begin{lemma}\label{lem:cf}
+\begin{enumerate}[label=(\roman*)]
+\item $\Ric_{\mu,\nu}(H)=0$ has a unique solution $H\in\R[[x]]$, and
+  $H=1+(\mu+\nu)x+O(x^2)$.
+\item If $c=\mu+\nu$ and $K\in\R[[x]]$, then
+  $\Ric_{\mu,\nu}\big(1/(1-cxK)\big)=\dfrac{cx}{(1-cxK)^2}\,\Ric_{2\alpha-\mu,\,c}(K)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) As above, the coefficients are $h_0=1$ and
+$h_{n+1}=(2\alpha n+\mu)h_n+\nu\sum_{i=0}^nh_ih_{n-i}$. (ii) Put $H=1/(1-cxK)$, so that
+$H'=c(K+xK')/(1-cxK)^2$. Multiplying $\Ric_{\mu,\nu}(H)$ by $(1-cxK)^2$ gives
+\begin{multline*}
+2\alpha c x^2(K+xK')+(1-cxK)^2-(1-\mu x)(1-cxK)+\nu x\\
+=cx\Big[2\alpha x^2K'+1-\big(1-(2\alpha-\mu)x\big)K+cxK^2\Big],
+\end{multline*}
+using $\mu x+\nu x=cx$.
+\end{proof}
+
+Define $(\mu_0,\nu_0)=(\alpha+\beta-1,1)$, $(\mu_j,\nu_j)=(2\alpha-\mu_{j-1},\,\mu_{j-1}+\nu_{j-1})$
+and $c_j=\mu_{j-1}+\nu_{j-1}$ ($j\ge1$). Then $\mu_j$ alternates between $\alpha+\beta-1$ (for
+$j$ even) and $\alpha-\beta+1$ (for $j$ odd), $\nu_j=c_j$, and $c_{j+1}=c_j+\mu_j$. Induction
+gives $c_{2j-1}=(2j-1)\alpha+\beta$ and $c_{2j}=2j\alpha+1$. Let $H_j$ be the solution of
+$\Ric_{\mu_j,\nu_j}=0$; then $H_0=F$. By Lemma~\ref{lem:cf}(ii),
+$\Ric_{\mu_{j-1},\nu_{j-1}}\big(1/(1-c_jxH_j)\big)=0$, so by uniqueness
+$H_{j-1}=1/(1-c_jxH_j)$. Hence, for every $m$,
+\[
+  F=\cfrac{1}{1-\cfrac{c_1x}{1-\cdots\cfrac{c_{m-1}x}{1-c_mx\,H_m}}}\,.
+\]
+If $G\equiv G'\pmod{x^r}$ then
+$1/(1-cxG)-1/(1-cxG')=cx(G-G')/((1-cxG)(1-cxG'))\equiv0\pmod{x^{r+1}}$. Since
+$H_m\equiv1\pmod x$, $F$ therefore agrees with the $m$-th convergent of \eqref{eq:sfrac}
+modulo $x^{m+1}$, and this proves \eqref{eq:sfrac}. (No division by the $c_j$ is needed.)
+Finally, by Flajolet's combinatorial theory of continued fractions~\cite{Flajolet},
+the coefficient of $x^n$ in the S-fraction \eqref{eq:sfrac} is
+$\sum_{P\in\D_n}\prod c_h$, the product running over the down-steps of $P$, where $h$ is
+the height at which the step starts. This is \eqref{eq:twoweights}. \qed
+
+\section{Remarks}
+
+\begin{remark}[a hidden shift invariance]
+For $\alpha=0,\beta=1$ all weights equal $1$, $F$ is the Catalan series, and
+Corollary~\ref{cor:prefix} reduces to the classical last-passage decomposition: a prefix
+ending with an up-step at height $h$ factors uniquely as
+$P_0\,\Up\,P_1\,\Up\cdots P_{h-1}\,\Up$ with Dyck paths $P_i$. For general $\alpha$ the
+decomposition no longer preserves weights, since $P_i$ is translated and lifted. Still,
+Corollary~\ref{cor:prefix} says the totals behave as if it did. For instance, take $d=2$,
+$h=2$. The five prefixes $P_0\Up P_1\Up$ give
+\[
+\underbrace{(\alpha+\beta)(3\alpha+\beta)+(\alpha+\beta)}_{P_1=\emptyset}
++\underbrace{(\alpha+\beta)(2\alpha+\beta)}_{P_0=P_1=\Up\Dn}
++\underbrace{(\alpha+\beta)(2\alpha+\beta)+(\alpha+\beta)}_{P_0=\emptyset}.
+\]
+The middle term exceeds $a_1^2=(\alpha+\beta)^2$ by $\alpha(\alpha+\beta)$, and the last
+term falls short of $a_2=(\alpha+\beta)(3\alpha+\beta+1)$ by exactly the same amount. So the
+total is $2a_2+a_1^2=[x^2]F^2$. It would be interesting to explain this cancellation
+bijectively.
+\end{remark}
+
+\begin{remark}[peak weights versus step weights]
+Identity \eqref{eq:twoweights} equates two weightings of Dyck paths that differ path by
+path; for example, $\Up\Dn\Up\Dn$ has peak weight $(\alpha+\beta)(3\alpha+\beta)$ but step
+weight $(\alpha+\beta)^2$. For nonnegative integers $\alpha,\beta$ the right-hand side counts
+Dyck paths in which each down-step from height $h$ carries one of $c_h$ labels. For
+$\alpha=\beta=1$ ($c_h=h+1$), the Hermite-history encoding identifies these with the
+indecomposable perfect matchings of $[2n+2]$. For $\alpha=1$ and $\beta=0$ or $2$ they give
+the QED counts of Corollary~\ref{cor:heinz}. A direct combinatorial reason why the rational
+peak weights add up to these integers is still missing.
+\end{remark}
+
+\begin{remark}[method]
+The argument has three steps: build the generating function of weighted prefixes, obtain a
+linear PDE from the ``append a step'' recurrences, and guess the solution from data. Only the
+first step uses the particular weight; the method may also work for other peak-weighted
+lattice-path statistics.
+\end{remark}
+
+\appendix
+\section{A second conjecture of Bala: Dyck paths with nondecreasing peaks}
+
+Let $T(n,k)$ be the number of Dyck paths of semilength $n$ whose peak heights, read from
+left to right, are weakly increasing, and whose last peak has height $k$
+(OEIS A138155~\cite{A138155}; the row sums form A048285~\cite{A048285}, studied by Penaud and
+Roques~\cite{PR}). On 31 March 2017 Bala recorded the conjectural generating function
+\begin{equation}\label{eq:ndp}
+  \sum_{n,k\ge1}T(n,k)\,t^kx^n=\sum_{k\ge1}\frac{(t\,x(1-x))^k}{\prod_{i=2}^{k+1}(1-2x+x^i)},
+\end{equation}
+which for $t=1$, with the term $k=0$ (the empty path) added, is his conjecture for A048285.
+Both entries still describe the formula as conjectural, ``checked up to $x^{12}$'' and
+``$x^{50}$'' respectively.
+
+\begin{theorem}\label{thm:ndp}
+\eqref{eq:ndp} holds. Equivalently,
+$T(n,k)=[x^{n-k}]\prod_{i=1}^{k}\big(1-x-x^2-\cdots-x^i\big)^{-1}$, which is the number of
+$k$-tuples $(c_1,\dots,c_k)$ of compositions (possibly empty) such that every part of $c_i$
+is at most $i$ and $|c_1|+\cdots+|c_k|=n-k$.
+\end{theorem}
+
+\begin{proof}
+Since $1-2x+x^{i+1}=(1-x)(1-x-\cdots-x^i)$, the $k$-th summand of \eqref{eq:ndp} is
+$t^kx^k\prod_{i=1}^k(1-x-\cdots-x^i)^{-1}$, which gives the equivalence. Write a nonempty
+Dyck path as $\Up^{a_1}\Dn^{b_1}\cdots\Up^{a_m}\Dn^{b_m}$ with all $a_j,b_j\ge1$, and let
+$p_j=\sum_{i\le j}a_i-\sum_{i<j}b_i$ be the height of its $j$-th peak. The path is determined
+by the pairs $(p_j,b_j)$. Conversely, a sequence of pairs comes from a path with
+nondecreasing peaks if and only if
+\[
+  1\le p_1\le\cdots\le p_m,\qquad 1\le b_j\le p_j\ (j<m),\qquad b_m=p_m .
+\]
+Indeed, the valleys $p_j-b_j$ are then $\ge0$, the ascents
+$a_{j+1}=p_{j+1}-p_j+b_j\ge b_j\ge1$ are positive, the path ends at height $0$, and
+$p_{j+1}\ge p_j$ is exactly the condition $a_{j+1}\ge b_j$. The semilength is
+$\sum_ja_j=\sum_jb_j=k+\sum_{j<m}b_j$, where $k=p_m$. Because the peak heights are
+nondecreasing, the pairs $(p_j,b_j)$, $j<m$, are determined by the $k$ sequences
+$c_i=(b_j:\ j<m,\ p_j=i)$, $i=1,\dots,k$, taken in order. Here $c_i$ is an arbitrary
+composition with parts in $\{1,\dots,i\}$, and its generating function is
+$(1-x-\cdots-x^i)^{-1}$. So the paths with last peak height $k$ are in bijection with the
+tuples $(c_1,\dots,c_k)$, with semilength $k+\sum_i|c_i|$.
+\end{proof}
+
+For example $T(n,2)=[x^{n-2}]\,\frac{1}{(1-x)(1-x-x^2)}=F_{n+1}-1$ (Fibonacci numbers), as
+noted in A138155.
+
+\section{Computational verification}
+
+The directory \texttt{verify/} accompanying this note contains independent checks, all in
+exact rational arithmetic:
+\begin{enumerate}[label=(\arabic*)]
+\item \texttt{01\_brute\_force.py}: enumerates all Dyck paths for $n\le10$ (16{,}796 paths
+  at $n=10$) and confirms $\sum_P\prod_p(\alpha x_p+\beta y_p)/y_p=a_n(\alpha,\beta)$ on the
+  grid $\{(i,j):i,j\ge0,\ i+j\le n\}$. Both sides have total degree at most $n$ in
+  $(\alpha,\beta)$, and this grid is unisolvent for such polynomials, so the check proves
+  the identity of polynomials for these $n$.
+\item \texttt{02\_symbolic\_identities.py} (SymPy): Lemma~\ref{lem:explicit}, Lemma~\ref{lem:cf}(ii),
+  the formula for $c_j$, and the agreement of the S-fraction with \eqref{eq:rec} up to $x^{12}$
+  as polynomials in $\alpha,\beta$.
+\item \texttt{03\_prefix\_identities.py}: Corollary~\ref{cor:prefix}, exactly for $d\le12$
+  and at random rational parameters for $d\le40$.
+\item \texttt{04\_oeis\_data.py}: agreement with the published data of A258219, A258222,
+  A005411, A000698 and A005412. With the b-file of A258219 (antidiagonals $0$--$140$, i.e.\
+  $10{,}011$ terms, computed by Heinz with an independent Maple program) all terms agree with
+  Corollary~\ref{cor:bala}.
+\item \texttt{05\_nondecreasing\_peaks.py}: Theorem~\ref{thm:ndp}, by brute force for $n\le14$.
+  It runs the bijection and its inverse on every path, expands \eqref{eq:ndp}, and compares
+  with the OEIS data.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+\bibitem{A258219} A.~P.~Heinz, \emph{Sequence A258219}, with a conjecture of P.~Bala (2022),
+  The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org/A258219}.
+\bibitem{A258222} A.~P.~Heinz, \emph{Sequence A258222}, OEIS, \url{https://oeis.org/A258222}.
+\bibitem{A005411} OEIS, \emph{Sequence A005411} (non-vanishing Feynman diagrams for the
+  electron or photon propagator in QED), \url{https://oeis.org/A005411}.
+\bibitem{A000698} OEIS, \emph{Sequence A000698}, \url{https://oeis.org/A000698}.
+\bibitem{A005412} OEIS, \emph{Sequence A005412}, \url{https://oeis.org/A005412}.
+\bibitem{A138155} E.~Deutsch, \emph{Sequence A138155}, with a conjecture of P.~Bala (2017),
+  OEIS, \url{https://oeis.org/A138155}.
+\bibitem{A048285} O.~Roques, \emph{Sequence A048285}, with a conjecture of P.~Bala (2017),
+  OEIS, \url{https://oeis.org/A048285}.
+\bibitem{CLP} P.~Cvitanovi\'c, B.~Lautrup, R.~B.~Pearson, Number and weights of Feynman
+  diagrams, \emph{Phys.\ Rev.\ D} \textbf{18} (1978), 1939--1949.
+\bibitem{Flajolet} P.~Flajolet, Combinatorial aspects of continued fractions,
+  \emph{Discrete Math.} \textbf{32} (1980), 125--161.
+\bibitem{PR} J.-G.~Penaud, O.~Roques, G\'en\'eration de chemins de Dyck \`a pics croissants,
+  \emph{Discrete Math.} \textbf{246} (2002), 255--267.
+\bibitem{LTS} lefttosolve.com project, problem \texttt{oeis-a258219}: Lean proof merged as pull request \#43964,
+  \url{https://github.com/lefttosolve2/open-math-agents/pull/43964} (28 November 2026).
+\bibitem{Stokes} A.~N.~Stokes, Continued fraction solutions of the Riccati equation,
+  \emph{Bull.\ Austral.\ Math.\ Soc.} \textbf{25} (1982), 207--214.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,156 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\newtheorem{theorem}{Theorem}
+
+\title{Rational roots of domination polynomials\\[0.3em]\large Every nonpositive even integer occurs in a connected graph}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+For a finite simple graph $G$, a set $S\subseteq V(G)$ dominates if each vertex outside $S$ has a neighbor in $S$. Its ordinary domination polynomial is
+\[
+ D(G,x)=\sum_{S\ \mathrm{dominating}} x^{|S|}.
+\]
+Alikhani and Griswold~\cite{alikhani} found a graph with root $-4$, refuting the earlier conjecture that only $0$ and $-2$ occur among the rational roots. Their first open question in \S4 asks if further negative integers, in particular $-6$ or $-8$, can occur. MathArena~\cite{matharena} subsequently reported witnesses for both $-6$ and $-8$. We consider the general classification problem left by these results.
+
+\begin{theorem}
+As $G$ ranges over finite connected simple graphs, the set of rational roots of $D(G,x)$ is exactly
+\[
+ \boxed{\{0,-2,-4,-6,-8,\ldots\}.}
+\]
+Moreover, for any finite list of these values there is a single connected graph realizing every value with multiplicity at least its number of occurrences in the list.
+\end{theorem}
+
+\paragraph{Necessity.} The polynomial is monic with nonnegative integer coefficients. Thus a rational root must be a nonpositive integer. For completeness, the familiar parity obstruction follows by counting ordered pairs $(S,T)$ of disjoint vertex subsets with no edges between them. Write $N[S]$ for $S$ together with its neighbors. For each $S$, the number of choices for $T$ is $2^{|V\setminus N[S]|}$, odd precisely when $S$ dominates. Interchanging $S,T$ fixes only the empty pair, so the number of dominating sets is odd. Consequently $D(G,x)$ is odd at every odd integer $x$.
+
+\paragraph{Strategy for sufficiency.} The edge $K_2$ handles $0,-2$. Fix an even integer $m\ge4$ and write
+\[
+ x=-m,\qquad q=m-1,\qquad y=1+x=-q.
+\]
+We evaluate throughout at this $x$. We attach stars to a graph on $N$ core vertices and divide out their nonzero total weights. In the resulting sum, requiring that a particular star center be absent introduces a rational factor $R>q$.
+
+A collection of cliques then gives independent control of the digits in a sum of powers of $R$. The main difficulty is the size of the term $y^N$ that must be cancelled. The crucial economy comes from using \emph{pairs} in a clique of size $c$. We can adjust $\binom c2$ contributions, while adding only $c$ vertices to the core. Extra star vertices do not increase $N$.
+
+\paragraph{Scope.} The construction is finite and explicit. Its size grows very rapidly, and it makes no claim about the smallest graph for any given root. The proof uses no search or numerical approximation.
+
+\newpage
+\section{Counting with attached stars}
+Choose the least positive integer $t$ with $q^t<m^{t-1}$. This exists since $q/m<1$. Put
+\[
+ A=m^{t-1},\qquad B=A-q^t,\qquad R=A/B.
+\]
+Minimality gives $q^t/A\ge q/m$, so $R\ge m>q$. In particular $B>0$, and $\gcd(A,B)=1$.
+
+\paragraph{Star weights.} Each star has one center and $t$ private leaves. Only its center may be joined to vertices of the core. There are no edges between stars. If the center is absent, all leaves must be selected, which also dominates the center. If it is present, the leaves are arbitrary. The sum over these two alternatives is
+\[
+ W=x^t+xy^t=(-1)^t m B\ne0,\qquad \frac{x^t}{W}=R.
+\]
+Normalize by dividing $D(G,x)$ by $W$ for every star. Star choices are now independent with total weight one and absent-center weight $R$. These are signed weights. The ratio $R$ generalizes the hub ratio in~\cite{alikhani}.
+
+For a set $C$ of core vertices, let $P(C)$ be the normalized weight of star choices covering every vertex of $C$ by selected adjacent centers. Let $e(U)$ count centers adjacent to at least one vertex of $U$. Inclusion--exclusion gives
+\begin{equation}
+ P(C)=\sum_{U\subseteq C}(-1)^{|U|}R^{e(U)} .
+\end{equation}
+
+\paragraph{Core.} Use disjoint pieces of the following types. Join every pair of vertices in different pieces. No centers are attached except where specified.
+\begin{itemize}
+\item A piece $(u,C)$ consists of two cliques of orders $u$ and $c=|C|$, with no edges between them. Attach its own stars to subsets of the second clique $C$.
+\item A pair of nonadjacent vertices forms a second type of piece.
+\item Single vertices supply padding. Include at least one.
+\end{itemize}
+The padding rules out an empty core selection. A selection meeting two pieces dominates the entire core. Start with weight $y^N-1$ for all nonempty core selections and correct those confined to one piece. In $(u,C)$, selecting only from $C$ fails, selecting only from the first clique requires coverage of $C$, and selecting from both succeeds. The correction is
+\begin{equation}
+ 1-y^c +(y^u-1)(P(C)-1).
+\end{equation}
+For a nonadjacent pair only the two singleton selections fail, giving correction $-2x=2m$. Padding needs no correction.
+
+\paragraph{Cancellation.} One batch consists of $q-1$ pieces with $u=1$ and one with $u=2$. Their multipliers $y^u-1$ are $-m$ and $m(q-1)$ respectively. Use the same reference star pattern in all pieces except one with $u=1$. If this one changes $P(C)$ by $\Delta$, the whole batch contributes
+\begin{equation}
+ q(1-y^c)-m\Delta,\qquad\text{using }h=q(c+1)+1\text{ core vertices.}
+\end{equation}
+\newpage
+\section{Encoding digits by pairs of vertices}
+Take the following fixed integers, depending only on $m$,
+\[
+ c=10qA,\qquad h=q(c+1)+1,\qquad K=3h,\qquad H=c^2 K,\qquad M=H-K .
+\]
+Then $\binom c2\ge K(A-1)$. Indeed $h\le(4/3)qc$ since $c\ge 3+3/q$, and $(c-1)/2\ge4qA$. Also $R^K>q^{2h}$.
+
+\paragraph{Claim.} For each integer offset $s\ge0$ and any $K$ digits $d_0,\ldots,d_{K-1}$ between $0$ and $A-1$, the change in (3) can be set to
+\begin{equation}
+ \Delta=(R-1)R^{M+s}\sum_{j=0}^{K-1} d_j R^j .
+\end{equation}
+
+\paragraph{Construction.} Work inside one $c$-clique $C$. Give each star center a set of at most two \emph{missed} vertices of $C$ and join it to every other vertex of $C$. Reserve $A-1$ distinct unordered pairs for each $j=0,\ldots,K-1$, all reservations disjoint as sets of pairs. Pairs may share vertices.
+
+For each pair $\{v,w\}$ prescribe the number $l_{vw}$ of centers missing exactly this pair. In the reference pattern set $l_{vw}=K-j$ for a pair reserved for $j$, and zero for unreserved pairs. In the changed pattern decrease $l_{vw}$ by one on any $d_j$ of the pairs reserved for $j$, for every $j$. All numbers stay between zero and $K$.
+
+In each pattern fill out the center counts as follows.
+\begin{itemize}
+\item For each $v$ add $(c-1)K-\sum_{w\ne v}l_{vw}$ centers missing only $v$. This is nonnegative, and makes the total number missing $v$ exactly $(c-1)K$.
+\item Complete to $H+s$ centers by adding centers missing nothing. The number used before completion is $c(c-1)K-\sum_{\{v,w\}}l_{vw}\le H$.
+\end{itemize}
+All centers have neighbors in the core since $c>2$.
+
+\paragraph{Verification.} In (1) the empty term is fixed. For singletons $e(\{v\})=H+s-(c-1)K$ is fixed. For $|U|\ge3$, no center misses all of $U$, so $e(U)=H+s$. Only the pair terms can change, and their signs are positive. Each decremented pair changes its term by
+\[
+ R^{H+s-(K-j)+1}-R^{H+s-(K-j)}
+ =(R-1)R^{M+s+j}.
+\]
+This proves (4). In particular the same reference pattern can be used across all $q$ pieces of a batch before changing just one piece.
+
+\paragraph{Consequence.} For $b$ batches with offsets $0,K,\ldots,(b-1)K$, the sum of their changes is
+\[
+ (R-1)R^M\sum_{i=0}^{Kb-1} d_i R^i.
+\]
+Every digit is independently available. The number of core vertices used by these batches is $hb$.
+\newpage
+\section{Choosing the graph and cancelling the sum}
+Set $L=mA^M$. Take $b$ to be any positive multiple of $Lq^t$ and $N=2hb$. Choose $0\le p<Lq^t$ satisfying
+\[
+ p\equiv0\pmod L,\qquad 2mp\equiv1\pmod{q^t}.
+\]
+This is possible by the Chinese remainder theorem since $q$ is odd and coprime to $m$. Use $b$ batches, $p$ nonadjacent pairs, and $N-hb-2p>0$ padding vertices since $p<b$ and $h>2$. The normalized sum from (3)--(4) is
+\begin{equation}
+ C_0-m(R-1)R^M\sum_{i=0}^{Kb-1}d_i R^i,\qquad
+ C_0=y^N-1+bq(1-y^c)+2mp .
+\end{equation}
+We show that the required digit sum is a positive integer small enough to encode.
+
+\paragraph{Divisibility.} Since $N,c\ge t$ and $q^t\mid b$, the congruence on $2mp$ gives $q^t\mid C_0$. Here $c\ge t$ follows from $A=m^{t-1}\ge t$. Also $y=1-m$ satisfies
+\[
+ y^{m^j}\equiv1\pmod{m^{j+1}}\qquad(j\ge0)
+\]
+by induction. In raising $1+a m^{j+1}$ to the $m$th power the linear term is divisible by $m^{j+2}$, as are all higher terms. Since $L$ is a power of $m$ dividing $N,b,p$, we get $L\mid C_0$. Therefore the required sum is integral,
+\[
+ Z=\frac{C_0}{m(R-1)R^M}=\frac{B^{M+1}C_0}{Lq^t}\in\mathbb{Z} .
+\]
+
+\paragraph{Size.} We have $0<C_0<2q^N$. Indeed $N$ is even and the absolute error from $q^N$ is at most $(1+2bq+2mb)q^c<q^{b+c+4}<q^N$, using $b\le q^b$ and $m=q+1$. Since $m(R-1)R^M>1$,
+\[
+ 0< Z<2q^N<q^{3hb}<R^{Kb}.
+\]
+
+\paragraph{Rational base expansion.} Start at $z_0=Z$. At each step take $d_i$ to be the least nonnegative residue of $z_i$ modulo $A$ and put $z_{i+1}=B\lfloor z_i/A\rfloor$. Then
+\[
+ z_i=d_i+Rz_{i+1},\qquad 0\le z_{i+1}\le z_i/R .
+\]
+Thus $z_{Kb}<1$ and is an integer, hence zero. The resulting expansion makes (5) vanish. All omitted factors $W$ are nonzero and the graph is connected, proving sufficiency.
+
+\paragraph{Simultaneous roots.} Each constructed graph has a center with a private leaf. For $0,-2$ use an edge with one endpoint designated as center. Take disjoint copies for all requested occurrences and join their designated centers in a path. The new edges cannot change which sets dominate. Each designated center is already selected or dominated by its private leaf in any dominating set of the joined graph. Thus the polynomial is the product of the individual polynomials, as required. \hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{alikhani}
+S. Alikhani and M. Griswold, \href{https://arxiv.org/pdf/2608.00109\#page=5}{\emph{On the Integer Domination Root Conjecture}}, arXiv:2608.00109 (2026), \S\S3--4.
+
+\bibitem{matharena}
+MathArena, \href{https://matharena.ai/}{\emph{The counterexample hiding in a green cell}}, online report, sections on roots $-6$ and $-8$ (accessed 13 December 2026).
+
+\end{thebibliography}
+\end{document}

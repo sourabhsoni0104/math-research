@@ -1,0 +1,14 @@
+PASS octic.json  degree 8  clique size 218 digits
+PASS quadratic.json  degree 2  clique size 11
+PASS quartic.json  degree 4  clique size 34095755261139479232
+PASS quintic.json  degree 5  clique size 27 digits
+PASS repeated.json  degree 6  clique size 72 digits
+PASS septic.json  degree 7  clique size 97 digits
+verified quadratic
+verified quartic
+verified quintic
+verified repeated
+verified septic
+verified octic
+verified 36 more monic polynomials
+rejected altered certificate

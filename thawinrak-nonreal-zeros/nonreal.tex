@@ -1,0 +1,178 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\e}{\mathrm e}
+
+\title{Nonreal zeros for matroid independence polytopes\\[0.3em]\large A counterexample to Thawinrak's Conjecture 6.3}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+For a full-dimensional lattice polytope $P\subset\R^n$, write
+\[
+ \sum_{q\ge0}|qP\cap\Z^n|t^q=\frac{h^*_P(t)}{(1-t)^{n+1}}.
+\]
+Thawinrak~\cite[p.~24]{thawinrak} conjectured that $h^*_P$ has only real roots for every integral polymatroid. This fails even for independence polytopes of rank-two matroids. In fact, the number of nonreal conjugate pairs is unbounded.
+
+\paragraph{Construction.} Partition $n$ coordinates into blocks of sizes $a,b,p_1,\ldots,p_\ell$, where $b=a+\delta$, the positive integers $p_j$ sum to $s$, and $a>s$. Write $x(B)=\sum_{j\in B}x_j$. Take
+\[
+ P=\{x\in\R^n_{\ge0}:\ x(B)\le1\text{ for each block } B,\quad \textstyle\sum_j x_j\le2\}.
+\]
+The independent sets choose at most two elements, in distinct blocks. They satisfy exchange since a two-element set meets a block missed by any singleton. Their rank function is the number of blocks met, capped at two. Thus $P$ is exactly the polymatroid given by the subset inequalities for this integer rank function.
+
+For a direct integrality check, two positive entries in one block allow a small transfer in both directions at any proposed vertex. With at most one positive entry per block the polytope on that support is a cube cut by the sum bound. Two fractional entries again allow a transfer, and with just one the sum bound is slack. Hence every vertex is integral. The origin and unit vectors certify full dimension.
+
+\begin{theorem}
+For $s=3$ and for every $s\ge5$, there are infinitely many positive gaps $\delta$ for which every partition of $s$ gives nonreal zeros for all sufficiently large $a$. For each $r\ge1$, all sufficiently large $s$ admit infinitely many such gaps giving at least $r$ distinct conjugate pairs for all sufficiently large $a$.
+\end{theorem}
+
+\paragraph{Two ways to check the disproof.} Section~1 gives an independent integer certificate for blocks $(6,994,1067)$. Sections~2--4 prove the theorem without computation. The key is to count interior points just as they first appear. Their leading counts forget how the small blocks were partitioned.
+
+\paragraph{Prior work.} Ferroni~\cite[Conj.~5.1.2]{ferroni} proposed real-rootedness for both base and independence polytopes. Fu~\cite{fu} disproved the base assertion and inspired the reversal and scaling used here. The independence assertion concerns a different polytope, allowing total weight below two. The examples here disprove that assertion as well.
+\newpage
+\section{An exact certificate}
+Use the three blocks $(6,994,1067)$. Here $n=2067$. The first positive dilation with an interior lattice point is $q=1068$. Indeed, all coordinates must be positive and the largest block must have sum strictly less than $q$. At $1068$ the all-ones vector works. By Ehrhart--Macdonald reciprocity,
+\begin{equation}
+ \sum_{q\ge1}|\operatorname{int}(qP)\cap\Z^n|t^q
+ =\frac{t^{n+1}h^*_P(1/t)}{(1-t)^{n+1}}. 
+\end{equation}
+Thus $d=\deg h^*_P=n+1-1068=1000$. Write $h^*_P(t)=\sum_{j=0}^d h_jt^j$.
+
+\paragraph{Counting.} Among nonnegative integer vectors of sum at most $2q$, two blocks cannot both exceed $q$. For each violating block of size $p$, fix its sum at $2q-u$. Distribute $u$ among the other coordinates and one slack variable. Stars and bars gives
+\[
+ L_q=\binom{2q+n}{n}
+ -\sum_{p\in\{6,994,1067\}}\sum_{u=0}^{q-1}
+ \binom{2q-u+p-1}{p-1}\binom{u+n-p}{n-p},
+ \qquad h_j=\sum_{i=0}^j(-1)^i\binom{n+1}{i}L_{j-i}.
+\]
+The leading coefficient $h_d=\binom{1068}{68}$ also follows from (1). At $q=1068$ the large block is forced to consist of ones and the other $1000$ coordinates can share at most $68$ extra units.
+
+\paragraph{Test.} Reverse and rescale as in~\cite[\S4]{fu}. Set
+\[
+ Q(x)=\frac{1}{h_dd^{2d}}\sum_{j=0}^d h_jd^{2j}(-x)^{d-j}.
+\]
+Real-rootedness would be preserved, since a root $\rho$ maps to $-d^2/\rho$. Direct integer evaluation at $x=1663$ gives componentwise floors
+\[
+ \left\lfloor10^{21}(Q,Q',Q'')\right\rfloor=(-30339,-2792,-340).
+\]
+Consequently $10^{42}(Q'^2-QQ'')\le2792^2-30338\cdot339<0$. For any real-rooted polynomial $f$ away from its roots, $(f'^2-ff'')/f^2=\sum_\rho(x-\rho)^{-2}\ge0$ on the real line, counting multiplicity. This contradiction proves the claim.
+
+\paragraph{Reproduction.} Start $(A,B,C)=(0,0,0)$. For $j=0,\ldots,d$, update simultaneously
+\[
+ (A,B,C)\gets(h_jd^{2j}-1663A,\ -A-1663B,\ -2B-1663C).
+\]
+Divide by $h_dd^{2d}$ at the end. The file \texttt{verify.py} checks the floors and the strict inequality. It also compares every coefficient with~\cite[(2.1)]{fu} after adding a singleton block as slack in a base polytope. That block has cap $q$, so the omitted vectors have original sum at most $q-1$. Their count $\binom{q-1+n}{n}$ adds $t$ to the numerator, exactly cancelling the singleton correction in~\cite{fu}.
+\newpage
+\section{The first interior points}
+Fix $s$, a partition of $s$, and $\delta\ge s-1$. Let $a$ tend to infinity. Now $n=2a+\delta+s$. Put
+\[
+ q_0=b+1,\qquad d=n+1-q_0=a+s,\qquad D=\delta+1-s.
+\]
+As before, $q_0$ is the first interior dilation since $2q_0-1-n=D\ge0$. Write $I_k$ for the interior lattice count at dilation $q_0+k$ and $H_a(t)=t^dh^*_P(1/t)$. By (1),
+\[
+ H_a(t)=(1-t)^{n+1}\sum_{k\ge0} I_kt^k.
+\]
+
+\paragraph{Leading counts.} Subtract one from every coordinate of an interior point. The remaining nonnegative integers have total at most $L=D+2k$. The blocks of sizes $a$ and $b$ can take at most $\delta+k$ and $k$ units respectively. For fixed $k$, a distribution using fewer than $L$ units in these two blocks contributes in total $O(a^{L-1})$, since the remaining $s$ coordinates have boundedly many choices. This error is zero for $L=0$.
+
+If all $L$ units are in the two big blocks, write the amount in the $b$-block as $k-j$. Then the $a$-block takes $D+k+j$, so $0\le j\le\min(k,s-1)$. By stars and bars,
+\[
+ \lim_{a\to\infty}a^{-D-2k}I_k
+ =\sum_{j=0}^{\min(k,s-1)}
+ \frac{1}{(k-j)!(D+k+j)!}.
+\]
+Indeed the number of ways to put $m$ units in a block of size $a+O(1)$ is asymptotic to $a^m/m!$ for fixed $m$.
+
+\paragraph{Convergence.} For every $R>0$ and $a>\sqrt R$, ignoring the block constraints gives
+\[
+ \sum_{k\ge0}a^{-D-2k}I_kR^k
+ \le R^{-D/2}\sum_{L\ge0}\binom{n+L}{L}(\sqrt R/a)^L
+ = R^{-D/2}(1-\sqrt R/a)^{-n-1}.
+\]
+The right side stays bounded as $a\to\infty$. Using a larger radius than the disk under consideration gives a geometric tail bound there. As $(1+z/a^2)^{n+1}\to1$ locally uniformly, we obtain, locally uniformly on $\C$,
+\begin{equation}
+ a^{-D}H_a(-z/a^2)\ \longrightarrow\
+ F_\delta(z)=\sum_{j=0}^{s-1}(-z)^j
+ \sum_{m\ge0}\frac{(-z)^m}{m!(D+2j+m)!}. 
+\end{equation}
+Here $m=k-j$ and we suppress $s$ in the notation. In particular $F_\delta(0)=1/D!$.
+
+Every finite set of distinct nonreal zeros of $F_\delta$ gives at least as many nonreal zeros of $h^*_P$ for all sufficiently large $a$. Apply Rouch\'e's theorem on disjoint small disks avoiding the real axis, then undo the real scaling and reversal. It remains to produce zeros of $F_\delta$ as the gap varies.
+\newpage
+\section{A cancellation at two stationary points}
+Set $G_\delta(u)=(u/2)^D F_\delta(u^2/4)$. Expand $\exp(-\ii u\sin t)$ as the product of exponentials with exponents $\pm(u/2)\e^{\mp\ii t}$. For $m\ge0$ the coefficient of $\e^{-\ii m t}$ is $\sum_{k\ge0}(-1)^k(u/2)^{m+2k}/(k!(m+k)!)$. Thus (2) gives
+\[
+ G_\delta(u)=\frac1{2\pi}\int_{-\pi}^\pi \e^{\ii(\delta t-u\sin t)}A(t)\dd t,
+\quad
+ A(t)=\sum_{j=0}^{s-1}(-1)^j\e^{\ii(2j-s+1)t}
+ =\begin{cases}
+ \cos(st)/\cos t & s\text{ odd},\\
+ -\ii\sin(st)/\cos t & s\text{ even}.
+ \end{cases}
+\]
+Use the finite sum at removable singularities. Choose a zero $\theta$ of $A$ in $(0,\pi/6]$. Such a zero exists for odd $s\ge3$ at $\pi/(2s)$ and even $s\ge6$ at $\pi/s$. Write
+\[
+ T=\tan\theta,\quad S=\sin\theta,\quad C=\cos\theta,\quad
+ \phi(t)=t-\sec\theta\sin t,\quad u=\delta\sec\theta+v.
+\]
+The only stationary points are $\pm\theta$, where $\phi''(\pm\theta)=\pm T$ and $\phi'''(\pm\theta)=1$. Both are simple zeros of $A$. Hence $B=A/\phi'$ extends smoothly and periodically. Integrate by parts once, using integer $\delta$ to cancel the boundary term,
+\[
+ G_\delta(u)=\frac{1}{2\pi\delta}\int_{-\pi}^\pi \e^{\ii\delta\phi(t)}
+ M_v(t)\dd t,\qquad
+ M_v(t)=\e^{-\ii v\sin t}\big(v\cos t\,B(t)+\ii B'(t)\big).
+\]
+At $\theta$, $A''/A'=2T$ by the trigonometric formula. Taylor division gives
+\[
+ B(\theta)=A'(\theta)/T,\quad
+ \frac{B'(\theta)}{B(\theta)}=\tfrac12(2T-1/T)=-b_0,\qquad b_0=\frac1{2T}-T>0.
+\]
+Moreover $B(-t)=\overline{B(t)}$. Put $\psi_\delta=\delta(\theta-T)+\pi/4+\arg B(\theta)$. The leading stationary phase formula yields, uniformly for $v$ in compact subsets of $\C$,
+\begin{align}
+ \frac{\sqrt{2\pi T}\,\delta^{3/2}}{2|B(\theta)|}\,G_\delta(\delta\sec\theta+v)
+ &=g_{\theta,\psi_\delta}(v)+o(1),\\
+ g_{\theta,\psi}(v)&=Cv\cos(\psi-Sv)+b_0\sin(\psi-Sv).\notag
+\end{align}
+Indeed the two terms after normalization are $\frac12\e^{\pm\ii(\psi_\delta-Sv)}(Cv\mp\ii b_0)$.
+
+\paragraph{Justification of (3).} With smooth cutoffs, the region away from the two points gives $O(\delta^{-1})$ in the integral by parts. Near each point $t_0$, use a smooth local variable $y$ with $\phi(t)=\phi(t_0)\pm y^2/2$, $y'(t_0)=\sqrt T$, obtained by taking a signed square root. The transformed amplitude equals its value $M_v(t_0)/\sqrt T$ at zero times a fixed cutoff equal to one nearby, plus $y$ times a smooth compactly supported function. The latter integrates to $O(\delta^{-1})$ by parts. The former uses the Fresnel integral $\sqrt{2\pi/\delta}\,\e^{\pm\ii\pi/4}$ with cutoff error $O(\delta^{-1})$ by parts. All amplitude derivative bounds are uniform on compact $v$-sets.
+\newpage
+\section{Forcing nonreal pairs}
+At phase $\psi=\pi/2$ the function in (3) is
+\[
+ g_{\theta,\pi/2}(v)=Cv\sin(Sv)+b_0\cos(Sv).
+\]
+On putting $v=\ii y$ and dividing by $\cosh(Sy)$, this becomes
+\[
+ b_0-Cy\tanh(Sy).
+\]
+It decreases strictly from $b_0>0$ to $-\infty$ for $y\ge0$. Its derivative is negative for $y>0$, so the upper half-plane contains a simple zero. Choose a small closed disk there around that zero with no zero on its boundary. For phases in a sufficiently small open arc about $\pi/2$ the function stays uniformly close on the boundary to the central function, within half its minimum boundary modulus. By (3) and Rouch\'e's theorem, for all sufficiently large $\delta$ with phase in that arc, $G_\delta$ has a zero in the disk translated by $\delta\sec\theta$.
+
+\paragraph{Finding the gaps.} Since $\theta$ is a rational multiple of $\pi$, $T$ is nonzero and algebraic. Transcendence of $\pi$ implies $(\theta-T)/(2\pi)$ is irrational. Therefore the phases $\psi_\delta$ are uniformly distributed modulo $2\pi$ by the irrational rotation theorem. In particular infinitely many gaps qualify. For each sufficiently large qualifying gap, the translated disk is in the first quadrant. The map $u\mapsto u^2/4$ takes its zero to an upper half-plane zero of $F_\delta$. Equation (2) now gives the first assertion of the theorem, as there are only finitely many partitions of each $s$.
+
+\paragraph{Unbounded number of pairs.} Restrict to angles in $K=[\pi/10,\pi/6]$. The arc can be chosen with one positive length $2\pi\eta$ for all such angles. Indeed, for each central angle the boundary estimate above persists for nearby angles by continuity. Take a finite subcover of $K$ and the smallest arc radius. This also bounds all the disks by one fixed radius about the origin.
+
+For fixed $s$, let $N_s$ be the number of zeros of $A$ in $K$. They have spacing $\pi/s$, so $N_s\to\infty$. Average over integer $\delta$. By adding the individual rotation frequencies, the mean number of qualifying angles tends to $\eta N_s$. This uses no independence of the phases. Once $\eta N_s>r$, infinitely many gaps have at least $r$ qualifying angles. For this fixed $s$ all estimates hold simultaneously for sufficiently large gaps, and the translated disks are disjoint since the distinct centers $\delta\sec\theta$ separate linearly. Squaring is injective on the first quadrant. Apply (2) to the resulting distinct zeros, and take conjugates. \hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{thawinrak}
+W. Thawinrak, \href{https://arxiv.org/pdf/2612.13314v1\#page=24}{\emph{Preorder-Filter Polytopes: Lattice-Point Enumeration, Magic Positivity, and Beyond}}, arXiv:2612.13314v1 (2026), Conjecture 6.3.
+
+\bibitem{ferroni}
+L. Ferroni Rivetti, \href{https://amsdottorato.unibo.it/id/eprint/9945/1/FerroniRivetti_Luis_tesi.pdf\#page=94}{\emph{The Ehrhart Theory of Matroid Polytopes}}, University of Bologna doctoral thesis (2021), p.~80, Conjecture 5.1.2.
+
+\bibitem{fu}
+H. Fu, \href{https://arxiv.org/abs/2609.37439v2}{\emph{Real-rootedness and ultra log-concavity of rank-two matroid Ehrhart $h^*$-polynomials}},  arXiv:2609.37439v2 (2026), Theorem 1.1, (2.1) and \S4.
+
+\end{thebibliography}
+\end{document}

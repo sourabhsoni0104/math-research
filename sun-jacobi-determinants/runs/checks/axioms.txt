@@ -1,0 +1,4 @@
+'Lab.main_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Check.lean:4:10: warning: Unused tactic linter: `exact Or.inl Lab.main_theorem` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`

@@ -1,0 +1,88 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in,top=0.98in,bottom=0.96in,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,listings,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{142E46}
+\definecolor{teal}{HTML}{00665E}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Three conjectures on edge covers — Research notes and verification}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal} GRAPH THEORY \enspace / \enspace SUPPLEMENT}
+\fancyhead[R]{\small\sffamily\color{ink}15 DECEMBER 2026}
+\fancyfoot[L]{\small\color{ink}Three conjectures on edge covers}
+\fancyfoot[R]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\heading}[2]{\pdfbookmark[0]{#1}{#2}{\fontsize{18}{22}\selectfont\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\lab}[1]{\textbf{\color{teal}#1.}}
+\lstset{basicstyle=\fontsize{9}{11}\selectfont\ttfamily\color{ink},columns=fullflexible,keepspaces=true,showstringspaces=false,breaklines=true,keywordstyle=\bfseries\color{teal},commentstyle=\color{teal},numberstyle=\scriptsize\color{gray},numbersep=9pt}
+\raggedbottom
+\begin{document}
+\heading{Research notes and verification}{notes}
+{\large\color{teal}Companion to \emph{Three conjectures on edge covers}\par}
+
+\lab{Why compare minimum covers?} For a finite simple graph $G$, let $e_k$ count its edge covers of size $k$ and let $E(G,x)=\sum_k e_k x^k$. The two conjectures of Akbari and Oboudi lead to very similar candidate polynomials. For $q\ge3$ compare
+\[
+ P_q(x)=x^q(x+2)^q,\qquad Q_q(x)=E(K_{2,q},x)=x^q\big((x+2)^q-2\big).
+\]
+The first is the only possibility for a connected component in the proposed two-root example of minimum degree at least two, once its edge count is $2q$. The second is the polynomial whose graph we must identify. Their lowest exponents and leading coefficients give the same three constraints
+\[
+ |E(G)|=2q,\qquad \rho(G)=q,\qquad n_2(G)=q,
+\]
+where $\rho$ is the least size of an edge cover and $n_2$ counts degree-two vertices. Only the number of minimum covers changes, from $2^q$ to $2^q-2$.
+
+\lab{The key step on pages 3--4} Use $\rho=|V(G)|-\nu(G)$, where $\nu$ is the matching number. The \href{https://homepages.cwi.nl/~lex/files/tutteb.pdf}{Tutte--Berge formula} gives a set $S$ of vertices for which the lower bounds on cover size from the components of $G-S$ sum to $q$. Three details are important in checking Lemma~1.
+\begin{enumerate}
+\item Among all maximizers take one of largest cardinality. If a nonsingleton odd component has a leaf, moving its neighbor into $S$ creates at least two odd components in place of one, contradicting that choice.
+\item For $S\ne\varnothing$, connectivity and the edge count force each component of order $h$ to meet exactly $h+1$ edges. The condition $n_2=q$ then reduces the components to singletons and triangles. Even one triangle leaves at least three local choices that miss its attachment vertex.
+\item For $S=\varnothing$, the degree sum forces a five-vertex graph with two vertices of degree three. There are six or seven minimum covers according as these vertices are nonadjacent or adjacent. The exception at seven falls short of $2^3$.
+\end{enumerate}
+\lab{Other arguments} Pages 1--2 treat the two cycles by counting omitted edges in two strings. Page 6 handles $q>2p$ for $p\ge3$ by recovering the smallest degree on the second side from the first remaining term in inclusion--exclusion.
+
+\newpage
+\heading{Prior work and scope}{sources}
+\lab{Akbari and Oboudi, 2013} In \href{https://doi.org/10.1016/j.ejc.2012.05.005}{\emph{On the edge cover polynomial of a graph}}, \emph{European Journal of Combinatorics} \textbf{34}, 297--321, Conjecture~1 on p.~309 asks whether $E(G,x)=E(K_{p,q},x)$ implies $G\cong K_{p,q}$ for every $p,q\ge2$. Conjecture~2 on p.~319 excludes the root set $\{0,-2\}$ at minimum degree two. See the \href{https://www.researchgate.net/publication/257048320_On_the_edge_cover_polynomial_of_a_graph}{journal text} and \href{https://doi.org/10.1155/2013/195818}{Alikhani's survey}.
+
+\lab{A discrepancy in the summaries} \href{https://mathworld.wolfram.com/EdgeCoverPolynomial.html}{MathWorld} credits the full bipartite result to that paper. The \href{https://janos.cs.technion.ac.il/COURSES/236603-11/oboudi.pdf}{earlier manuscript} also announces it broadly, but its Remark~2 leaves the large-part regime unsettled. The published Theorem~12 gives isomorphism for $2\le p\le q\le2p$ and bipartiteness for $p\ge3$ with $q>2p$. The authors then pose Conjecture~1. The distinction matters especially when $p=2$ and $q>4$.
+
+\lab{Csikv\'ari and Oboudi, 2011} Conjecture~5.2 in \href{https://doi.org/10.1016/j.ejc.2011.06.009}{\emph{On the roots of edge cover polynomials of graphs}}, \emph{European Journal of Combinatorics} \textbf{32}, 1407--1416, concerns minimum degree $\delta(G)=2$ and real-rootedness. See the \href{https://csikvarip.web.elte.hu/On\%20the\%20roots\%20of\%20edge\%20cover\%20polynomials\%20of\%20graphs.pdf\#page=11}{author copy, p.~11}. The neighboring Conjecture~5.1 concerns a bound on the modulus of the roots, addressed by \href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v28i4p14}{Bencs, Csikv\'ari and Regts}.
+
+\lab{Possible overlap} F.~Alayont and C.~Selek's \href{https://www.ams.org/journals/abs/2025-46-01/1203.pdf\#page=99}{2025 Joint Mathematics Meetings abstract}, 1203-05-44337, announces infinite graph families with real-rooted edge-cover polynomials. It does not identify the families. The shared-vertex cycles may have appeared in that talk. \href{https://scholarworks.gvsu.edu/mathundergrad/7/}{Kennedy's 2023 abstract} describes total cover counts in joined graphs.
+
+\lab{Search scope} Searches on 15 December 2026 combined the authors' names and conjecture numbers with variations of edge-cover and edge-covering polynomial, two distinct roots, minimum degree, $\mathcal E$-uniqueness, complete bipartite graphs, real-rootedness, butterfly, bowtie, friendship and joined cycles. The search found no earlier full proof of either 2013 statement. Some sources were available only in abstract form. No claim of priority follows from the search.
+
+\lab{Status} The general arguments await independent mathematical review. The computations on the following pages are finite checks. They do not establish the universal statements.
+
+\newpage
+\heading{Exact checks and reproducibility}{checks}
+\lab{Two ways of counting} The first method processes one edge at a time. It records the number of selections for each pair $(T,k)$ of covered vertex set and number of selected edges. The second method uses inclusion--exclusion. If $m(T)$ is the number of edges induced by $T\subseteq V(G)$ and $n=|V(G)|$, then
+\[
+ e_k(G)=\sum_{T\subseteq V(G)}(-1)^{n-|T|}\binom{m(T)}k.
+\]
+Both methods use integer arithmetic. For the exhaustive graph test the second method runs on every graph, and both run through order five.
+
+\lab{Two cycles} For $m=a+b$, write $c_k=\binom{m-1-k}{k}$ when $0\le2k\le m-1$, with $c_k=0$ otherwise. The predicted coefficient at $x^{m-k}$ is $c_k+2c_{k-1}$, by the identity on page~2 of the paper. The edge method checks all $49$ pairs with $3\le a\le b$ and $a+b\le18$. The vertex method checks the pairs with $a+b\le12$ as well.
+
+\lab{Enumeration} The program checks all $12{,}332$ labelled simple graphs with minimum degree at least two and at most six vertices. Disconnected graphs are included. The targets include every $K_{p,q}$ with $2\le p\le q$ and $pq\le15$, since six vertices support at most $15$ edges. Among the $85$ graphs satisfying Lemma~1, $25$ attain $2^q-2$ and $60$ have the exceptional count of seven. These counts include different labellings of the same graph.
+
+\lab{Run} From the source folder, use Python 3.10 or later with assertions enabled. No external Python packages are required.
+\begin{lstlisting}
+python3 check.py
+\end{lstlisting}
+\lab{Recorded output} The following text is read directly from \texttt{checks.txt}.
+\lstinputlisting{checks.txt}
+\lab{Build} With a configured Tectonic installation, run the following commands from the same folder. The supplement reads both the checker and the recorded output from disk.
+\begin{lstlisting}
+mkdir -p output/pdf
+tectonic -o output/pdf edge-cover.tex
+tectonic -o output/pdf supplement.tex
+\end{lstlisting}
+
+\newpage
+\heading{Checker I \quad Counting edge covers}{code1}
+\lstset{language=Python,numbers=left,firstnumber=auto,xleftmargin=18pt}
+\lstinputlisting[firstline=1,lastline=41]{check.py}
+\newpage
+\heading{Checker II \quad Families and connectivity}{code2}
+\lstinputlisting[firstnumber=43,firstline=43,lastline=97]{check.py}
+\newpage
+\heading{Checker III \quad Exhaustive enumeration}{code3}
+\lstinputlisting[firstnumber=99,firstline=99]{check.py}
+\end{document}
